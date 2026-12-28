@@ -21,9 +21,25 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] `GH_PAT` secret added
 - [x] First history short posted 2026-12-28: https://www.instagram.com/reel/Dhet1dxt_cV/
 - [x] "The Olympic Winner Who Was Given Rat Poison" (1904 marathon) approved by the user and queued for Instagram (2026-12-28)
-- [ ] Make the next history short
+- [x] "The City That Stole a Bucket and Kept It": 51 s, queued for Instagram at 20:30 on 2026-12-28
+- [x] Researched how YouTube and Instagram pick videos (2026-12-28): Drift board `growth`, Notion "Growth playbook". Neither publishes percentages; staying, watch time, likes and sends matter, hashtags barely
+- [x] Board `growth` redrawn 2026-12-28 from the user's own drawing: inputs, how a video is made, pipeline, what matters per app, our numbers, what to change. Sources in the Notion "Growth playbook"
+- [x] Growth research 2026-12-28 (accounts, how many a day, long videos, styles): end of `cartoon-shorts/LEARNINGS.md`
+- [x] User said yes on 2026-12-28 to the dog wedding short and then one long video; goal is $300 a month
+- [x] Dog wedding short (45 s, first pop-up book look, `src/dog-wedding/`): in the queue as `review` since 2026-12-28 19:30; no answer by 07:30 means yes
+- [ ] First long video: `stories/emu-war-long` (7 min, horizontal). Script and sources drafted; check the two facts marked CHECK, then voice, a 1920x1080 film engine, shots, mix
+- [ ] GitHub's timer started no run at all on 2026-12-28. If 20:43 and 21:13 are missed too, set up another trigger with `if_due=true`
+- [ ] Compare "stayed to watch" per video on YouTube. Dancing Plague: 59% at 2.5 hours, 302 views. Goal 70%
+- [ ] User decision 2026-12-28: get content, hook and following right first; money comes after
 - [x] Dancing Plague posted on Instagram 2026-12-28, by hand: the 13:00 IST timer had not started by 13:52
-- [ ] Confirm the `shorts.yml` timer works: the marathon short should post at the 17:30 IST slot on 2026-12-28. If timers keep failing, start the workflow another way
+- [x] `shorts.yml` rebuilt 2026-12-28: asks every half hour whether a posting time is due, phone approval through ntfy, covers, numbers saved daily (`scripts.shorts stats`), online copies deleted once live on both apps, timers kept alive
+- [x] User decision 2026-12-28: one video a day at 20:30 IST (`SLOTS` in `scripts/shorts.py`)
+- [x] 2026-12-28 18:10: marathon on Instagram and Emu War on YouTube (RO1BMgqO1p8), run started by hand. First YouTube upload by the pipeline works; cover refused with 403, then accepted at 18:35 after the user verified the phone number (`scripts.shorts cover <slug>`)
+- [ ] Confirm a run with event `schedule` posts by itself (first chance 18:13 IST on 2026-12-28). If not, find another timer
+- [ ] User: ntfy app on the phone; one more YouTube sign-in for watch time (`yt-analytics.readonly`)
+- [x] User decision 2026-12-28: a video with no answer after 12 hours counts as a yes
+- [x] 317 old meme videos deleted from Supabase with the user's OK (1.7 GB down to 655 MB)
+- [x] The other 64 old AI and clip videos deleted from Supabase too, with the user's OK
 - [ ] User target: 4 shorts a day (posting slots are set; production needs to ramp up)
 - [x] Profile picture (emu in hat) live on the page 2026-12-28
 - [x] Page renamed to @themajoremu (was @contentengine2) on 2026-12-28; name, bio and config updated

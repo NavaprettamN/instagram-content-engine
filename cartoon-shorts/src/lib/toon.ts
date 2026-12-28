@@ -1036,6 +1036,16 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const [bx, by] = R([[cx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.45 * W, 0.05 * HH, "#1d1b22", ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "turban") { // our own: a wrapped turban with folds, a jewel and a plume
+    const yb = Math.min(crown + 0.3 * HH, edge), col = o.cap ?? "#c8342f", wb = 0.47 * W, ht = 0.44 * HH;
+    const shape: P2[] = []; for (let i = 0; i <= 24; i++) { const q = Math.PI * (1 + i / 24); shape.push([cx + wb * 1.08 * Math.cos(q) * (1 + 0.08 * Math.sin(2 * (q - Math.PI))), yb + ht * Math.sin(q) - 0.02 * HH]); }
+    for (let i = 0; i <= 10; i++) { const q = i / 10; shape.push([cx + wb * (1 - 2 * q), yb + 0.05 * HH * Math.sin(q * Math.PI) * (side ? 0.4 : -1.2)]); }
+    const T = R(shape); p.shadedFill(T, col, mul(col, SH_FELT), light, wb, 0.4);
+    p.clip(T, () => { for (const d of [-1, 1]) for (let i = 0; i < 4; i++) p.stroke(R([[cx + d * wb * 1.1, yb - (0.02 + i * 0.11) * HH], [cx + d * wb * 0.45, yb - (0.12 + i * 0.13) * HH], [cx - d * wb * 0.12, yb - (0.14 + i * 0.16) * HH]]), 2 * u, mul(col, [0.6, 0.55, 0.6])); });
+    p.poly(T, null, ow);
+    const jx = cx + (side ? 0.2 * W : 0), jy = yb - 0.17 * HH;
+    if (o.plume) p.poly(R([[jx - 4 * u, jy], [jx - 15 * u, jy - 0.34 * HH], [jx - 2 * u, jy - 0.56 * HH], [jx + 12 * u, jy - 0.4 * HH], [jx + 4 * u, jy]]), o.plume, ow * 0.7);
+    const [gx, gy] = R([[jx, jy]])[0]; p.ell(gx, gy, 9 * u, 9 * u, GOLD, 2 * u); p.ell(gx, gy, 4.5 * u, 4.5 * u, "#2f8a6a", 1.4 * u);
   } else if (o.hat === "crown" || o.hat === "diadem") {
     const big = o.hat === "crown", yb = Math.min(crown + (big ? 0.2 : 0.17) * HH, edge), hb = (big ? 0.12 : 0.07) * HH, wb = (big ? 40 : 44) * u;
     const nPts = side ? 3 : big ? 5 : 3, tip = (big ? 0.26 : 0.12) * HH;
