@@ -1,13 +1,12 @@
 # ── Content Strategy ──────────────────────────────────────────────
-# The page is a Reddit meme account. The old AI/value-post pipeline
-# (research → generate → publish) was removed 2026-07-11; meme.yml is the
-# only content pipeline.
-niche: "memes & relatable humor"
+# History cartoon shorts since 2026-12-28 (cartoon-shorts/, posted by
+# shorts.yml). The meme pipeline is kept but unscheduled.
+niche: "strange true history, told as short cartoons"
 instagram_handle: "@contentengine2"
 
 brand_voice: >
-  Casual, funny, and relatable. Short punchy replies, meme-culture fluent,
-  never corporate. Jokes with the audience, never at their expense.
+  Curious, dry and funny. Short replies, plain words, accurate about the
+  history. Jokes with the audience, never at their expense.
 
 # ── Design ────────────────────────────────────────────────────────
 # Used by MemeAgent for text overlays on the reel.
@@ -33,8 +32,8 @@ output_dir: "./generated_content"
 # comes back (merch, shoutouts, a meme pack, etc.). build_linkbio only renders
 # guide.html/tools.html when lead_magnet/affiliate config exists.
 link_in_bio:
-  title: "Daily Memes 😂"
-  tagline: "Fresh memes from the best of Reddit, every day"
+  title: "Strange True History"
+  tagline: "Real stories from history, told as short cartoons"
   profile_url: "https://instagram.com/contentengine2"
   links:
     - { emoji: "🆕", label: "My Latest Reel", url: "" }   # auto: newest permalink

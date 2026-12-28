@@ -9,6 +9,19 @@ Synced from Notion "Let's Ship" → Tasks database (linked to Instagram Content 
 > **Goal: make money** — grow reach/followers → monetize. Update this file at
 > the end of every work session (mandated in CLAUDE.md).
 
+### Phase I (2026-12-28): 3D cartoon shorts, new direction (in progress)
+User asked to restart with the "Claude Shorts" style (three.js + Remotion cartoons). New folder `cartoon-shorts/`,
+separate from the meme pipeline, which is unchanged but was already disabled by GitHub.
+- [x] Skill added to `.claude/skills/` (`cartoon-3d-short`, `captions`; MIT)
+- [x] Free local toolchain: Kokoro voice, word timings, captions, generated music and effects
+- [x] First video built: "The Army That Lost a War to Birds" (Emu War, 1932)
+- [x] User approved the first video and the narrator's voice; history stories first, other topics later
+- [x] Posting built: `scripts/shorts.py` (queue) + `.github/workflows/shorts.yml` (daily 20:30 IST), tested with fakes only
+- [x] New Instagram token and Supabase restored (2026-12-28)
+- [x] `GH_PAT` secret added
+- [ ] Commit + push so the workflow exists on GitHub; queue emu-war; dry run; first real post
+- [x] Account is history only: memes unscheduled, bio page re-themed
+
 ### 🎯 Phase H (2026-07-11): memes-only pivot — AI-content pipeline REMOVED
 User decision: the page is a **Reddit meme account only**. Despite the F3
 pillar rebalance, AI carousels/reels kept posting; removed the whole

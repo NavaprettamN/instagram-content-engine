@@ -20,19 +20,22 @@ python -m scripts.refresh_token
 
 ## Architecture
 
-Fully automated Instagram **meme account** (Reddit memes → reels). No persistent
-server — all scheduling is GitHub Actions cron.
+Instagram account of **history cartoon shorts** (user decision 2026-12-28). Videos are
+made on the Mac in `cartoon-shorts/` (see its README), approved by the user, queued with
+`python -m scripts.shorts add`, and `shorts.yml` posts one a day (15:00 UTC). Every claim
+in a script needs a row in the story's `sources.md`. History first; other topics later.
+
+The Reddit meme pipeline below still works but is unscheduled (`meme.yml` is manual only).
 
 The old AI/value-content pipeline (research → generate → publish: Gemini ideas,
 Pillow carousels, Remotion scene reels, YouTube CC clips, story reposts) was
-**removed entirely on 2026-07-11** — the user wants the page to be Reddit memes
-only. Don't reintroduce it. If you see references to it in old docs/commits,
+**removed entirely on 2026-07-11**. Don't reintroduce it. If you see references to it in old docs/commits,
 they're historical.
 
 ### Pipeline (fully hands-off)
 
 ```
-meme.yml (06:00 & 15:00 UTC daily; dispatch input `format` forces video/images)
+meme.yml (manual only since 2026-12-28; dispatch input `format` forces video/images)
   Alternates per run via the persistent counter (config.meme_music_seed):
   ODD runs — Reddit VIDEO memes:
     MemeAgent.fetch_videos() — Reddit RSS → v.redd.it HLS → ffmpeg 9:16 re-frame
@@ -79,7 +82,7 @@ Access only via `agents/_db.py` — never import `supabase` client directly.
 
 - `content_ideas`: legacy table from the removed AI pipeline (old rows only; nothing writes to it now)
 - `analytics_snapshots`: weekly AI analysis
-- `config`: key/value store — `seen_memes`, `meme_music_seed`, `replied_comments`, `best_hours`
+- `config`: key/value store — `shorts_queue`, `seen_memes`, `meme_music_seed`, `replied_comments`, `best_hours`
 
 ### Environment variables
 
