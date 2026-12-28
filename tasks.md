@@ -31,6 +31,8 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] Supabase is the only timer since 2026-12-28 (`scripts/timer.sql`; key `github_timer_key` in Vault, no expiry). It started a run by itself at 22:01 IST. GitHub's `schedule` removed from `shorts.yml` and `refresh_token.yml`
 - [x] "The British Grew a Hedge Across India" (44 s, table map and 3D hedge, `src/great-hedge/`): approved by the user 2026-12-28 ("Amazing video. Good hook and good story"), Instagram 30 December, YouTube 31 December
 - [ ] From 2026-12-29 opencode builds scenes and music (`cartoon-shorts/HANDOVER.md`); it may change files in `cartoon-shorts/` only (user yes, 2026-12-28)
+- [ ] Two a day: user asked 2026-12-28, research in `LEARNINGS.md`. Suggested: start when 6 finished videos wait in the queue (add a time to `SLOTS`). Waiting for the user's decision
+- [ ] 29 December: check whether the Emu War and marathon Shorts and the long film got views on YouTube (0 or 1 on the first evening)
 - [ ] Next video needed for Instagram on 31 December
 - [ ] Check on 29 December after 20:31 IST: dog wedding on Instagram and bucket on YouTube, posted without help
 - [ ] User idea 2026-12-28: share video links in Telegram and other groups. Test one short in 3 to 5 groups that fit, compare views and watch time. Steps in the Notion to-do

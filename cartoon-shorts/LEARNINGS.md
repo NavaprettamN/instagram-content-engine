@@ -99,6 +99,13 @@ its numbers against the others before calling it proof.
 - Pay: 1,000 long views earn as much as 11,000 to 34,000 Shorts views (AIR Media-Tech, 274 channels). They sell services to creators.
 - How many: views per Short were 5,872 at 2 to 4 a week and 5,078 at 7 or more a week (Metricool 2026). So more posts
   give more views in total; quality is the limit. Our plan: one a day, look again after 10 videos.
+- Two a day? (looked up 2026-12-28; all of these are patterns, not proof of cause)
+  Instagram: views per Reel stay the same, 1.02x at 7 to 10 a week and 0.99x at 11 to 20 (Virlo, 498 accounts, Aug to Nov 2026). Weekly follower
+  growth 0.44% at 6 to 9 posts and 0.66% at 10 or more (Buffer, 102,000 accounts, 2025, each compared with itself).
+  Shorts: median views per Short 846 to 1,102 whatever the pace (YouMind, 610 channels, Dec 2026); Metricool found about 14% fewer per Short at 7+ a week.
+  None of 574 channels under 10,000 subscribers reached 10M Shorts views in 90 days (YouMind), so Shorts alone will not pay a small channel.
+  Suggested to the owner: go to two a day once 6 finished videos are waiting, not before.
+- YouTube on 2026-12-28 at 23:07: first Short 726 views, the three later uploads that day 0 or 1 after 2 to 5 hours. Look again on 29 December.
 - Accounts: no official advice found and no good study. Blogs agree on one until it works. Plan: no second account yet.
 - YouTube's rules (support.google.com/youtube/answer/1311392): a series with the same characters is fine if each video has
   its own story. Not fine: templated storylines, little variation, mass-produced. So vary the structure and the look.
