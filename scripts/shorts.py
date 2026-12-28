@@ -40,7 +40,7 @@ KEY = "shorts_queue"
 SLOTS_KEY = "shorts_slots"   # {app: last posting time used}
 STATS_KEY = "shorts_stats"   # {slug: [{"at", "instagram", "youtube"}]}, one entry a day
 IST = timezone(timedelta(hours=5, minutes=30))
-SLOTS = ("08:30", "13:00", "17:30", "20:30")
+SLOTS = ("20:30",)               # one a day (owner's decision, 2026-12-28); add times here to post more
 LATE = timedelta(hours=3)    # a posting time missed by more than this is skipped
 WAITING = ("review", "rejected")
 AUTO_YES = timedelta(hours=12)

@@ -1,6 +1,6 @@
 name: Cartoon Shorts — auto-publish
 
-# Publishes the next approved cartoon short at each posting time (08:30, 13:00, 17:30, 20:30 IST; SLOTS in
+# Publishes the next approved cartoon short at each posting time (20:30 IST, one a day; SLOTS in
 # scripts/shorts.py). GitHub starts timers late or drops them, most of all at :00 and :30, so this asks every half hour
 # at odd minutes and any run can catch up. An empty queue posts nothing.
 on:
