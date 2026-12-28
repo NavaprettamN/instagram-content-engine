@@ -26,15 +26,15 @@ export const Title: React.FC<{ lines: string[]; until: number }> = ({ lines, unt
   );
 };
 export const Captions: React.FC<{ lines: { words: W[]; end: number }[]; y?: number }> = ({ lines, y = 0.7 }) => {
-  const t = useCurrentFrame() / useVideoConfig().fps, all = useMemo(() => lines.flatMap((l) => chunk(l.words)), [lines]);
+  const { fps, width, height } = useVideoConfig(), wide = width > height, t = useCurrentFrame() / fps, all = useMemo(() => lines.flatMap((l) => chunk(l.words)), [lines]);
   const i = all.findLastIndex((c) => t >= c[0][1] - 0.02);
   if (i < 0) return null;
   const c = all[i]; if (t > c[c.length - 1][2] + 0.25) return null;
   const a = Math.min(1, (t - c[0][1] + 0.02) / 0.13), s = 0.86 + 0.14 * Math.sin((a * Math.PI) / 2) + 0.05 * Math.sin(a * Math.PI), txt = c.map((w) => w[0]).join(" ");
-  const px = Math.min(84, 900 / Math.max(txt.length * 0.66, 1));
+  const px = Math.min(wide ? 60 : 84, 900 / Math.max(txt.length * 0.66, 1));
   return (
     <div style={{ position: "absolute", left: 60, right: 60, top: `${y * 100}%`, transform: `translateY(-50%) scale(${s})`, textAlign: "center", fontFamily: "Inter", fontWeight: 900, fontSize: px, letterSpacing: "-0.01em", textTransform: "uppercase", whiteSpace: "nowrap" }}>
-      {c.map((w, k) => <span key={k} style={{ color: t >= w[1] - 0.02 && t < w[2] ? "#ffd23f" : "#fff", WebkitTextStroke: "16px #1c1320", paintOrder: "stroke fill", textShadow: "0 7px 0 #1c1320" }}>{w[0]}{k < c.length - 1 ? " " : ""}</span>)}
+      {c.map((w, k) => <span key={k} style={{ color: t >= w[1] - 0.02 && t < w[2] ? "#ffd23f" : "#fff", WebkitTextStroke: wide ? "12px #1c1320" : "16px #1c1320", paintOrder: "stroke fill", textShadow: "0 7px 0 #1c1320" }}>{w[0]}{k < c.length - 1 ? " " : ""}</span>)}
     </div>
   );
 };

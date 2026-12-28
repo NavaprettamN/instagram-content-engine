@@ -40,7 +40,7 @@ export type Upd = (f: number, t: number, cam: THREE.PerspectiveCamera) => void;
 export type Stage = { root: THREE.Object3D; update: (f: number, shot: number, light: number) => void };
 export type Shot<W> = { a: number; cam: (f: number, t: number) => Cam; build: (g: THREE.Group, w: W, fx: Fx) => Upd; set?: string };
 
-export const makeFilm = <W extends Stage>(shots: Shot<W>[], timing: Timing, makeWorld: (s: THREE.Scene, shots: Shot<W>[]) => W, bg: string, captionY = 0.7, title: string[] = []) => {
+export const makeFilm = <W extends Stage>(shots: Shot<W>[], timing: Timing, makeWorld: (s: THREE.Scene, shots: Shot<W>[]) => W, bg: string, captionY = 0.7, title: string[] = [], size: [number, number] = [1080, 1920], over?: React.FC) => {
   const frames = Math.ceil((timing.duration + 0.9) * FPS);
   const Inner: React.FC = () => {
     const f = useCurrentFrame(), { camera, scene } = useThree();
@@ -59,6 +59,8 @@ export const makeFilm = <W extends Stage>(shots: Shot<W>[], timing: Timing, make
         </>
       </EffectComposer>); }, [S]);
     const i = Math.max(0, shots.findLastIndex((s) => f >= s.a)), shot = shots[i], end = shots[i + 1]?.a ?? frames, t = (f - shot.a) / (end - shot.a);
+    // a long film has too many sets to keep: free every shot but this one
+    if (shots.length > 40) S.live.forEach((u, j) => { if (u && j !== i) { S.groups[j].traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { const q = m.material as THREE.MeshBasicMaterial; m.geometry.dispose(); q.map?.dispose(); q.dispose(); } }); S.groups[j].clear(); S.live[j] = null; } });
     if (!S.live[i]) { S.fxs[i] = new Fx(S.groups[i]); S.live[i] = shot.build(S.groups[i], S.world, S.fxs[i]); }
     S.groups.forEach((g, j) => (g.visible = j === i));
     const c = shot.cam(f, t), cam = camera as THREE.PerspectiveCamera, L = c.light ?? 0, n = c01(L - 1), e = c01(L) - n;
@@ -71,9 +73,10 @@ export const makeFilm = <W extends Stage>(shots: Shot<W>[], timing: Timing, make
   };
   const Film: React.FC = () => (
     <AbsoluteFill style={{ background: bg }}>
-      <ThreeCanvas width={1080} height={1920} shadows="soft" gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMapping: THREE.NoToneMapping }} camera={{ fov: 40, near: 0.15, far: 1500 }}><Inner /></ThreeCanvas>
+      <ThreeCanvas width={size[0]} height={size[1]} shadows="soft" gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMapping: THREE.NoToneMapping }} camera={{ fov: 40, near: 0.15, far: 1500 }}><Inner /></ThreeCanvas>
       <Captions lines={timing.lines as never} y={captionY} />
       <Title lines={title} until={(shots[1]?.a ?? 60) - 1} />
+      {over && React.createElement(over)}
     </AbsoluteFill>
   );
   return { Film, frames, cuts: shots.map((s) => s.a) };

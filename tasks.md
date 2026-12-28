@@ -26,9 +26,9 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] Board `growth` redrawn 2026-12-28 from the user's own drawing: inputs, how a video is made, pipeline, what matters per app, our numbers, what to change. Sources in the Notion "Growth playbook"
 - [x] Growth research 2026-12-28 (accounts, how many a day, long videos, styles): end of `cartoon-shorts/LEARNINGS.md`
 - [x] User said yes on 2026-12-28 to the dog wedding short and then one long video; goal is $300 a month
-- [x] Dog wedding short (45 s, first pop-up book look, `src/dog-wedding/`): in the queue as `review` since 2026-12-28 19:30; no answer by 07:30 means yes
-- [ ] First long video: `stories/emu-war-long` (7 min, horizontal). Script and sources drafted; check the two facts marked CHECK, then voice, a 1920x1080 film engine, shots, mix
-- [ ] GitHub's timer started no run at all on 2026-12-28. If 20:43 and 21:13 are missed too, set up another trigger with `if_due=true`
+- [x] Dog wedding short (45 s, first pop-up book look, `src/dog-wedding/`): approved by the user 2026-12-28, Instagram on 29 December at 20:30
+- [ ] First long video "The Great Emu War: The Full Story" (`stories/emu-war-long`, `src/emu-war-long/`, 6:52, 1920x1080): finished and checked 2026-12-28, waiting for the user to watch it. Silence is NOT a yes for this one. Then: thumbnail (1280x720), upload to YouTube as a normal video (446 MB, over Supabase's 50 MB, and `scripts.shorts` adds #shorts, so it needs its own way), description is in caption.txt
+- [ ] GitHub's timer started no run at all on 2026-12-28; bucket (Instagram) and marathon (YouTube) went out at 20:50 only because the Mac started the job. Set up another trigger with `if_due=true` before 29 December 20:30, and cover the monthly token refresh (due 1 January)
 - [ ] Compare "stayed to watch" per video on YouTube. Dancing Plague: 59% at 2.5 hours, 302 views. Goal 70%
 - [ ] User decision 2026-12-28: get content, hook and following right first; money comes after
 - [x] Dancing Plague posted on Instagram 2026-12-28, by hand: the 13:00 IST timer had not started by 13:52
