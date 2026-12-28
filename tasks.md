@@ -22,6 +22,8 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] First history short posted 2026-12-28: https://www.instagram.com/reel/Dhet1dxt_cV/
 - [x] "The Olympic Winner Who Was Given Rat Poison" (1904 marathon) approved by the user and queued for Instagram (2026-12-28)
 - [ ] Make the next history short
+- [x] Dancing Plague posted on Instagram 2026-12-28, by hand: the 13:00 IST timer had not started by 13:52
+- [ ] Confirm the `shorts.yml` timer works: the marathon short should post at the 17:30 IST slot on 2026-12-28. If timers keep failing, start the workflow another way
 - [ ] Put the marathon short on YouTube after Emu War (user drags the file in)
 - [ ] User target: 4 shorts a day (posting slots are set; production needs to ramp up)
 - [x] Profile picture (emu in hat) live on the page 2026-12-28
