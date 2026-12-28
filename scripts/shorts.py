@@ -112,6 +112,9 @@ def post_youtube(dry_run=False):
         return None
     print(f"Next on YouTube: {item['title']}")
     if dry_run:
+        youtube.details(item["title"], item["caption"])
+        youtube.sign_in()
+        print("YouTube sign-in works.")
         return item
     item["youtube"] = "posting"
     save(queue)

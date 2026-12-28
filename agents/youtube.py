@@ -42,12 +42,16 @@ def _before_upload(call, what):
     return r
 
 
+def sign_in():
+    return _before_upload(lambda: requests.post(TOKEN_URL, timeout=30, data={
+        "client_id": os.environ["YOUTUBE_CLIENT_ID"], "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"],
+        "refresh_token": os.environ["YOUTUBE_REFRESH_TOKEN"], "grant_type": "refresh_token"}), "sign-in").json()["access_token"]
+
+
 def upload(url, title, caption):
     """Send the video at `url` to YouTube and return its id. Any error other than NotUploaded is unclear: check first."""
     body = details(title, caption)
-    token = _before_upload(lambda: requests.post(TOKEN_URL, timeout=30, data={
-        "client_id": os.environ["YOUTUBE_CLIENT_ID"], "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"],
-        "refresh_token": os.environ["YOUTUBE_REFRESH_TOKEN"], "grant_type": "refresh_token"}), "sign-in").json()["access_token"]
+    token = sign_in()
     video = _before_upload(lambda: requests.get(url, timeout=120), "fetching the video").content
     start = _before_upload(lambda: requests.post(
         UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"}, json=body, timeout=30,

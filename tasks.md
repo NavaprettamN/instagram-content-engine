@@ -35,7 +35,7 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [ ] Emu War and the marathon short go to YouTube by themselves once it is connected (first real upload: check it is public)
 - [ ] User: verify the phone number in YouTube Studio (Settings > Channel > Feature eligibility)
 - [x] Automatic YouTube uploads built and tested against a stand-in (`agents/youtube.py`, `scripts/youtube_login.py`, step in `shorts.yml`). Google dropped the private lock on unaudited projects on 2026-11-02, so no audit is needed
-- [ ] Connect YouTube: user makes a Google Cloud project with YouTube Data API v3 and a Desktop app key, publishes the app to production, then runs `scripts.youtube_login`
+- [x] YouTube connected 2026-12-28 (Google Cloud project `major-emu-uploads`, app in production, keys in GitHub secrets; 2-step verification now on for the page's Google account)
 - [x] Removed unused AI-era files: docs diagrams, carousel templates, sfx, two old scripts
 - [ ] Check the 2027-01-01 `refresh_token.yml` run succeeds (first run with `GH_PAT`)
 - [ ] Update the Instagram profile name/bio text by hand (the API cannot)
