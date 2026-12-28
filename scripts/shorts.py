@@ -4,7 +4,17 @@
     python -m scripts.shorts list
     python -m scripts.shorts post [--dry-run]                                # shorts.yml: publish the next one on Instagram
     python -m scripts.shorts youtube [--dry-run]                             # shorts.yml: publish the next one on YouTube
-    python -m scripts.shorts youtube-done <slug>                             # it is on YouTube already, do not upload it
+    python -m scripts.shorts youtube-done <slug> [video id]                  # it is on YouTube already, do not upload it
+    python -m scripts.shorts approve|reject <slug>                           # same as the buttons on the phone
+    python -m scripts.shorts stats [--daily]                                 # shorts.yml: record each short's numbers
+    python -m scripts.shorts tidy                                            # shorts.yml: free online storage
+    python -m scripts.shorts clean                                           # on the Mac: delete videos that are live on both
+
+`post` and `youtube` take --if-due: publish only when a posting time has passed that has not been used yet. GitHub's timer
+starts late or not at all, so shorts.yml asks every half hour and any run can catch up.
+
+A new short waits as "review" until the owner taps "Post it" in the ntfy message (or `approve`). The buttons send their
+answer to a second ntfy topic, <NTFY_TOPIC>-answers, which every run reads first.
 
 The queue is JSON in Supabase config `shorts_queue`. A short is marked "posting" BEFORE the publish call, so a crash
 or an unclear answer can never post it twice: it stays "posting" until a person checks the profile and re-queues it.
@@ -12,15 +22,27 @@ YouTube keeps its own mark per short (`youtube`: missing = waiting), so trouble 
 """
 import json
 import os
+import secrets
+import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timedelta, timezone
 
 import yaml
+
+import requests
 
 from agents import _db, notify, youtube
 
 KEY = "shorts_queue"
+SLOTS_KEY = "shorts_slots"   # {app: last posting time used}
+STATS_KEY = "shorts_stats"   # {slug: [{"at", "instagram", "youtube"}]}, one entry a day
+IST = timezone(timedelta(hours=5, minutes=30))
+SLOTS = ("08:30", "13:00", "17:30", "20:30")
+LATE = timedelta(hours=3)    # a posting time missed by more than this is skipped
+WAITING = ("review", "rejected")
+OUT = "cartoon-shorts/out"
 MAX_MB = 48      # Supabase free tier rejects files over 50 MB
 CAPTION_MAX = 2200
 
@@ -31,6 +53,28 @@ def load():
 
 def save(queue):
     _db.set_config(KEY, json.dumps(queue, ensure_ascii=False))
+
+
+def current_slot(now=None):
+    """The posting time we are in, like "2026-12-28 17:30", or None between them."""
+    now = now or datetime.now(IST)
+    past = [t for t in (datetime.strptime(f"{now:%Y-%m-%d} {s}", "%Y-%m-%d %H:%M").replace(tzinfo=IST) for s in SLOTS)
+            if t <= now < t + LATE]
+    return f"{past[-1]:%Y-%m-%d %H:%M}" if past else None
+
+
+def is_due(app):
+    slot = current_slot()
+    due = bool(slot) and json.loads(_db.get_config(SLOTS_KEY) or "{}").get(app) != slot
+    if not due:
+        print(f"{app}: nothing due now.")
+    return due
+
+
+def use_slot(app):
+    slot = current_slot()
+    if slot:
+        _db.set_config(SLOTS_KEY, json.dumps({**json.loads(_db.get_config(SLOTS_KEY) or "{}"), app: slot}))
 
 
 def fit(video, out):
@@ -61,9 +105,58 @@ def add(story, video):
     if any(q["slug"] == slug for q in load()):
         raise SystemExit(f"{slug} is already in the queue or posted")
     with tempfile.TemporaryDirectory() as tmp:
+        cover = os.path.join(story, "cover.jpg")
+        if not os.path.exists(cover):  # the first frame carries the headline
+            cover = os.path.join(tmp, f"{slug}.jpg")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-frames:v", "1", "-q:v", "2", cover], check=True)
         url = _db.upload_video(fit(video, os.path.join(tmp, f"{slug}.mp4")))
-    save(load() + [{"slug": slug, "title": title, "caption": caption, "url": url, "status": "queued"}])
-    print(f"queued {slug}: {url}")
+        cover_url = _db.upload_video(cover, content_type="image/jpeg")
+    seconds = float(subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
+    item = {"slug": slug, "title": title, "caption": caption, "url": url, "cover": cover_url, "status": "review",
+            "seconds": round(seconds), "code": secrets.token_hex(4)}
+    save(load() + [item])
+    told = ask(item)
+    print(f"{slug} is waiting for a yes{' (sent to the phone)' if told else ''}: {url}")
+
+
+def ask(item):
+    topic = os.environ.get("NTFY_TOPIC")
+    if not topic:
+        return False
+    button = lambda label, word: {"action": "http", "label": label, "url": f"https://ntfy.sh/{topic}-answers",
+                                  "method": "POST", "body": f"{word} {item['code']}", "clear": True}
+    return requests.post("https://ntfy.sh/", timeout=15, json={
+        "topic": topic, "title": "New short: post it?", "message": f"{item['title']}\nTap to watch.", "click": item["url"],
+        "actions": [button("Post it", "yes"), button("Do not post", "no"),
+                    {"action": "view", "label": "Watch", "url": item["url"]}]}).ok
+
+
+def answer(slug, yes):
+    queue = load()
+    item = next((q for q in queue if q["slug"] == slug and q["status"] in WAITING), None)
+    if item is None:
+        raise SystemExit(f"{slug} is not waiting for an answer")
+    item["status"] = "queued" if yes else "rejected"
+    save(queue)
+    print(f"{slug}: {item['status']}")
+
+
+def read_answers():
+    """Apply the taps from the phone. Codes are random per short, so nothing else on the topic can match."""
+    topic, waiting = os.environ.get("NTFY_TOPIC"), {q["code"]: q["slug"] for q in load() if q["status"] == "review"}
+    if not topic or not waiting:
+        return
+    try:
+        r = requests.get(f"https://ntfy.sh/{topic}-answers/json", params={"poll": 1, "since": "all"}, timeout=15)
+        r.raise_for_status()
+        words = [json.loads(line).get("message", "").split() for line in r.text.splitlines() if line]
+    except (requests.RequestException, ValueError) as e:
+        print(f"Could not read the phone's answers: {type(e).__name__}")
+        return
+    last = {w[1]: w[0] for w in words if len(w) == 2 and w[0] in ("yes", "no")}
+    for code in waiting.keys() & last.keys():
+        answer(waiting[code], last[code] == "yes")
 
 
 def post(publisher, dry_run=False):
@@ -76,13 +169,15 @@ def post(publisher, dry_run=False):
     if item is None:
         print("Queue is empty, nothing to post.")
         notify.send("Shorts queue is empty", "Make a new video to keep posting.")
+        if not dry_run:
+            use_slot("instagram")
         return None
     print(f"Next: {item['title']}\n{item['url']}\n\n{item['caption']}")
     if dry_run:
         return item
     item["status"] = "posting"
     save(queue)
-    result = publisher.publish_reel(item["url"], item["caption"])
+    result = publisher.publish_reel(item["url"], item["caption"], item.get("cover"))
     if not result.get("id"):
         # Instagram answered with an error, so nothing went live: safe to try again next run
         if result.get("error"):
@@ -92,6 +187,7 @@ def post(publisher, dry_run=False):
         raise SystemExit(f"Publish FAILED: {result}")
     item.update(status="posted", post_id=result["id"])
     save(queue)
+    use_slot("instagram")
     print(f"Published: {result['id']}")
     notify.send("New short posted", item["title"])
     return item
@@ -106,7 +202,7 @@ def post_youtube(dry_run=False):
     if stuck:
         notify.send("YouTube short needs a check", f"Unclear whether these were uploaded: {', '.join(stuck)}")
         raise SystemExit(f"unconfirmed upload, check YouTube Studio first: {stuck}")
-    item = next((q for q in queue if not q.get("youtube")), None)
+    item = next((q for q in queue if not q.get("youtube") and q["status"] not in WAITING), None)
     if item is None:
         print("Nothing waiting for YouTube.")
         return None
@@ -127,30 +223,105 @@ def post_youtube(dry_run=False):
         raise SystemExit(f"YouTube upload FAILED: {e}")
     item.update(youtube="posted", youtube_id=video_id)
     save(queue)
+    use_slot("youtube")
+    if item.get("cover"):
+        print("Cover:", youtube.set_cover(video_id, item["cover"]))
     print(f"On YouTube: https://www.youtube.com/shorts/{video_id}")
     notify.send("New short on YouTube", item["title"])
     return item
 
 
-def youtube_done(slug):
+def youtube_done(slug, video_id=None):
     queue = load()
     item = next((q for q in queue if q["slug"] == slug), None)
     if item is None:
         raise SystemExit(f"{slug} is not in the queue")
     item["youtube"] = "posted"
+    if video_id:
+        item["youtube_id"] = video_id
     save(queue)
 
 
+def on_both(item):
+    return item["status"] == "posted" and item.get("youtube") == "posted"
+
+
+def tidy():
+    """Both sites keep their own copy, so ours can go from online storage."""
+    queue = load()
+    for item in queue:
+        if on_both(item) and item.get("url"):
+            _db.delete_files([u for u in (item["url"], item.get("cover")) if u])
+            item.update(url=None, cover=None)
+            save(queue)
+            print(f"Freed online storage: {item['slug']}")
+
+
+def clean():
+    """The code can make the video again, so a short that is live on both sites does not need its files on the Mac."""
+    for item in load():
+        folder = os.path.join(OUT, item["slug"])
+        if on_both(item) and os.path.isdir(folder):
+            shutil.rmtree(folder)
+            print(f"Deleted {folder}")
+
+
+def instagram_numbers(post_id):
+    out = {}
+    names = {"views": "views", "reach": "reached", "reels_skip_rate": "skipped_%", "ig_reels_avg_watch_time": "watched_s",
+             "shares": "sends", "likes": "likes", "comments": "comments", "saved": "saves"}
+    for metric, name in names.items():  # one at a time: a single unsupported metric fails the whole call
+        r = requests.get(f"https://graph.instagram.com/v21.0/{post_id}/insights", timeout=30,
+                         params={"metric": metric, "access_token": os.environ["META_ACCESS_TOKEN"]}).json()
+        if r.get("data"):
+            value = r["data"][0]["values"][0]["value"]
+            out[name] = round(value / 1000, 1) if name == "watched_s" else value
+    return out
+
+
+def stats(daily=False):
+    """Add today's numbers for every posted short, then print the newest ones."""
+    book, today = json.loads(_db.get_config(STATS_KEY) or "{}"), f"{datetime.now(IST):%Y-%m-%d}"
+    if daily and any(days and days[-1]["at"] == today for days in book.values()):
+        print("Numbers already recorded today.")
+        return book
+    queue = load()
+    tube = youtube.numbers([q["youtube_id"] for q in queue if q.get("youtube_id")])
+    for q in queue:
+        now = {"at": today}
+        if q.get("post_id"):
+            now["instagram"] = instagram_numbers(q["post_id"])
+        if q.get("youtube_id") in tube:
+            now["youtube"] = tube[q["youtube_id"]]
+        if len(now) > 1:
+            book[q["slug"]] = [d for d in book.get(q["slug"], []) if d["at"] != today] + [now]
+            print(q["slug"], f"{q.get('seconds', '?')} s", now, sep="\n  ")
+    _db.set_config(STATS_KEY, json.dumps(book))
+    return book
+
+
 def main(argv):
+    if argv[:1] in (["post"], ["youtube"]):
+        read_answers()
+        if "--if-due" in argv and not is_due("instagram" if argv[0] == "post" else "youtube"):
+            return
     if argv[:1] == ["add"] and len(argv) == 3:
         add(argv[1], argv[2])
     elif argv == ["list"]:
         for q in load():
             print(q["status"], "youtube " + q.get("youtube", "waiting"), q["slug"], q["title"], sep="\t")
+    elif argv[:1] in (["approve"], ["reject"]) and len(argv) == 2:
+        answer(argv[1], argv[0] == "approve")
     elif argv[:1] == ["youtube"]:
         post_youtube(dry_run="--dry-run" in argv)
-    elif argv[:1] == ["youtube-done"] and len(argv) == 2:
-        youtube_done(argv[1])
+    elif argv[:1] == ["youtube-done"] and len(argv) in (2, 3):
+        youtube_done(*argv[1:])
+    elif argv[:1] == ["stats"]:
+        stats(daily="--daily" in argv)
+    elif argv == ["tidy"]:
+        tidy()
+    elif argv == ["clean"]:
+        clean()
     elif argv[:1] == ["post"]:
         from agents.publishing_agent import PublishingAgent
         with open("config.yaml") as f:

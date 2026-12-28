@@ -58,7 +58,7 @@ def set_config(key, value):
 
 # ── storage (video hosting for reels) ──────────────────────────────
 
-def upload_video(local_path, bucket="reels"):
+def upload_video(local_path, bucket="reels", content_type="video/mp4"):
     """Upload an MP4 to a public Supabase Storage bucket; return its public URL.
     imgbb is images-only, so reels need this. Bucket is created public on first use."""
     client = _get_client()
@@ -69,6 +69,10 @@ def upload_video(local_path, bucket="reels"):
     dest = f"{int(time.time())}_{os.path.basename(local_path)}"
     with open(local_path, "rb") as f:
         client.storage.from_(bucket).upload(
-            dest, f.read(), {"content-type": "video/mp4", "upsert": "true"}
+            dest, f.read(), {"content-type": content_type, "upsert": "true"}
         )
     return client.storage.from_(bucket).get_public_url(dest)
+
+def delete_files(urls, bucket="reels"):
+    """Remove files that upload_video made, given their public URLs."""
+    _get_client().storage.from_(bucket).remove([u.split("?")[0].rsplit("/", 1)[1] for u in urls])
