@@ -45,6 +45,8 @@ New films should use `makeFilm` in `src/lib/film.tsx` (camera, lens, light, capt
 
 `src/dog-wedding/book.ts` is a pop-up book set (scenes unfold from the page), `dogs.ts` has dressed-up dogs and packs.
 
+`src/great-hedge/set.ts` has a 3D hedge that grows, a tabletop map, a green plain and a storm. `HANDOVER.md`: how opencode builds the next film.
+
 Wide films: pass a size to `makeFilm` (see `src/emu-war-long/Film.tsx`, a list of scenes with people, emus, signs and boards). After rendering one, run `scripts/check_tiles.py` and `scripts/repair.sh <Comp> <video> check_tiles.py`: about 1 frame in 200 came out tiled. A 7-minute film takes about an hour to render.
 
 Reusable: `src/lib` (people, emu, cards, captions) and `src/emu-war/world.ts` (outback set, truck, gun, effects).

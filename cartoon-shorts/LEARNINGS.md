@@ -61,7 +61,7 @@ These are very few views: hints, not proof.
 - **The Nawab who threw a royal wedding for his dog** (Junagadh, India). Invited the Viceroy, who refused. Fled in 1947 with his
   dogs. He also protected the last Asiatic lions. Numbers of dogs and the cost differ between sources, so do not state one as
   fact. "Send this to the friend who treats their dog better than you."
-- **The Great Hedge of India**: the British grew a hedge over 2,000 miles long to stop salt smuggling.
+- The Great Hedge of India: made 2026-12-28. The hedge was about 1,200 miles; 2,500 is the whole customs line.
 - **The king who died on the toilet** (George II, 1760; his doctor's report is in the Royal Society's journal). The report says
   his heart gave way, and constipation is not proven. "Send this to a friend who should be aware."
 - Weak evidence, do not state as fact: the Alwar maharaja's Rolls-Royce rubbish trucks.

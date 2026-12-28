@@ -5,6 +5,7 @@ import { DancingPlague, KEYS as DANCE_KEYS } from "./dancing-plague/Film";
 import { OlympicMarathon, KEYS as MARATHON_KEYS } from "./olympic-marathon/Film";
 import { WarOfTheBucket, KEYS as BUCKET_KEYS } from "./war-of-the-bucket/Film";
 import { DogWedding, KEYS as DOG_KEYS } from "./dog-wedding/Film";
+import { GreatHedge, KEYS as HEDGE_KEYS } from "./great-hedge/Film";
 import { EmuWarLong } from "./emu-war-long/Film";
 import { Intro, Outro } from "./brand/Film";
 import { Cover } from "./emu-war-long/Cover";
@@ -19,6 +20,7 @@ registerRoot(() => (
     <Composition id="OlympicMarathon" component={OlympicMarathon.Film} durationInFrames={OlympicMarathon.frames} {...size} defaultProps={{ cuts: OlympicMarathon.cuts, keys: MARATHON_KEYS } as never} />
     <Composition id="WarOfTheBucket" component={WarOfTheBucket.Film} durationInFrames={WarOfTheBucket.frames} {...size} defaultProps={{ cuts: WarOfTheBucket.cuts, keys: BUCKET_KEYS } as never} />
     <Composition id="DogWedding" component={DogWedding.Film} durationInFrames={DogWedding.frames} {...size} defaultProps={{ cuts: DogWedding.cuts, keys: DOG_KEYS } as never} />
+    <Composition id="GreatHedge" component={GreatHedge.Film} durationInFrames={GreatHedge.frames} {...size} defaultProps={{ cuts: GreatHedge.cuts, keys: HEDGE_KEYS } as never} />
     <Composition id="EmuWarLongCover" component={Cover.Film} durationInFrames={Cover.frames} fps={FPS} width={1920} height={1080} />
     <Composition id="Intro" component={Intro.Film} durationInFrames={Intro.frames} fps={FPS} width={1920} height={1080} />
     <Composition id="Outro" component={Outro.Film} durationInFrames={Outro.frames} fps={FPS} width={1920} height={1080} />

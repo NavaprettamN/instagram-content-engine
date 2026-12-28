@@ -29,6 +29,9 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] Dog wedding short (45 s, first pop-up book look, `src/dog-wedding/`): approved by the user 2026-12-28, Instagram on 29 December at 20:30
 - [x] First long video "The Great Emu War: The Full Story" (`stories/emu-war-long`, `src/emu-war-long/`, 6:52, 1920x1080): user watched it 2026-12-28: "nice but boring", approved for posting once it has an intro and outro. Both added (now 7:12), cover made. Live 2026-12-28: https://www.youtube.com/watch?v=tCuOz5H5UDI (sent with `scripts.shorts long`, then `shorts.yml` with `long=true`). Still to do by hand in YouTube Studio: end screen on the last 16 s
 - [x] Supabase is the only timer since 2026-12-28 (`scripts/timer.sql`; key `github_timer_key` in Vault, no expiry). It started a run by itself at 22:01 IST. GitHub's `schedule` removed from `shorts.yml` and `refresh_token.yml`
+- [x] "The British Grew a Hedge Across India" (44 s, table map and 3D hedge, `src/great-hedge/`): in the queue 2026-12-28, waiting for the phone answer (12 h silence = yes), Instagram 30 December, YouTube 31 December
+- [ ] From 2026-12-29 opencode builds scenes and music (`cartoon-shorts/HANDOVER.md`); it may change files in `cartoon-shorts/` only (user yes, 2026-12-28)
+- [ ] Next video needed for Instagram on 31 December
 - [ ] Check on 29 December after 20:31 IST: dog wedding on Instagram and bucket on YouTube, posted without help
 - [ ] User idea 2026-12-28: share video links in Telegram and other groups. Test one short in 3 to 5 groups that fit, compare views and watch time. Steps in the Notion to-do
 - [ ] Try other free boosts (Reddit, Stories, collab posts, Short linked to the long video, end screen, pinned question). No bought views or sub-for-sub. List in the Notion to-do
