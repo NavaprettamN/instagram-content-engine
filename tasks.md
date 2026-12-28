@@ -19,7 +19,10 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] Posting built: `scripts/shorts.py` (queue) + `.github/workflows/shorts.yml` (daily 20:30 IST), tested with fakes only
 - [x] New Instagram token and Supabase restored (2026-12-28)
 - [x] `GH_PAT` secret added
-- [ ] Commit + push so the workflow exists on GitHub; queue emu-war; dry run; first real post
+- [x] First history short posted 2026-12-28: https://www.instagram.com/reel/Dhet1dxt_cV/
+- [ ] Queue is empty: make the next history short
+- [ ] Check the 2027-01-01 `refresh_token.yml` run succeeds (first run with `GH_PAT`)
+- [ ] Update the Instagram profile name/bio text by hand (the API cannot)
 - [x] Account is history only: memes unscheduled, bio page re-themed
 
 ### 🎯 Phase H (2026-07-11): memes-only pivot — AI-content pipeline REMOVED
