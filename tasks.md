@@ -27,7 +27,10 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] "The City That Could Not Stop Dancing" approved by the user and queued for Instagram (2026-12-28)
 - [x] `check_glitch.py` limit tightened: it missed corrupted frames in fast crowd shots (2 found and repaired; Emu War is clean)
 - [x] Notion project page cleared and rewritten for the cartoon shorts (2026-12-28)
-- [ ] YouTube channel "The Major Emu" (@themajoremu): needs user yes to create, then phone verification by the user. Upload through Chrome first; API uploads stay private until Google audits the app
+- [x] YouTube channel "The Major Emu" created 2026-12-28: https://www.youtube.com/@themajoremu (picture, description, Instagram link)
+- [ ] First YouTube Short: Emu War. The browser upload tool takes files up to 10 MB, so the user drags the file into YouTube Studio; title and description need user approval before it goes public
+- [ ] User: verify the phone number in YouTube Studio (Settings > Channel > Feature eligibility)
+- [ ] Automatic YouTube uploads: API uploads stay private until Google audits the app; apply once some videos are up
 - [x] Removed unused AI-era files: docs diagrams, carousel templates, sfx, two old scripts
 - [ ] Check the 2027-01-01 `refresh_token.yml` run succeeds (first run with `GH_PAT`)
 - [ ] Update the Instagram profile name/bio text by hand (the API cannot)
