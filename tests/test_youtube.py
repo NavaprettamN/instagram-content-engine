@@ -82,6 +82,23 @@ class YouTubeStep(unittest.TestCase):
         with self.assertRaises(SystemExit):
             shorts.post_youtube()
 
+    def test_a_long_video_goes_up_once_whole_and_not_as_a_short(self):
+        url = json.loads(self.store["shorts_queue"])[0]["url"]
+        item = {"slug": "l", "title": "Long", "caption": "Story", "parts": [url, url], "cover": url, "status": "queued"}
+        self.store["long_video"] = json.dumps(item)
+        with mock.patch.object(youtube, "set_cover", return_value="set"), mock.patch.object(shorts._db, "delete_files") as gone:
+            Google.fail = {"/put": 403}
+            with self.assertRaises(SystemExit):
+                shorts.long_post()
+            Google.fail = {}
+            shorts.long_post()
+            self.assertEqual(Google.seen["PUT/put"], VIDEO * 2)
+            self.assertEqual(json.loads(Google.seen["POST/start"])["snippet"]["description"], "Story")
+            gone.assert_called_once_with([url] * 3)
+            with self.assertRaises(SystemExit):
+                shorts.long_post()
+        self.assertEqual(self.marks(), ["posted", None, None])
+
     def test_dry_run_and_not_connected_change_nothing(self):
         shorts.post_youtube(dry_run=True)
         os.environ["YOUTUBE_REFRESH_TOKEN"] = ""

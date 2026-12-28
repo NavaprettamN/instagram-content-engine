@@ -22,11 +22,11 @@ def configured():
     return all(os.environ.get(k) for k in SECRETS)
 
 
-def details(title, caption):
+def details(title, caption, short=True):
     """The video's listing. YouTube rejects < and >, and allows 100 characters of title and 5000 bytes of text."""
     clean = lambda s: s.replace("<", "").replace(">", "").strip()
     title, text = clean(title), clean(caption)
-    if "#shorts" not in text.lower():
+    if short and "#shorts" not in text.lower():
         text += " #shorts"
     if not title or len(title) > 100 or len(text.encode()) > 5000:
         raise NotUploaded("title must be 1-100 characters and the description at most 5000 bytes")
@@ -51,16 +51,17 @@ def sign_in():
         "refresh_token": os.environ["YOUTUBE_REFRESH_TOKEN"], "grant_type": "refresh_token"}), "sign-in").json()["access_token"]
 
 
-def upload(url, title, caption):
-    """Send the video at `url` to YouTube and return its id. Any error other than NotUploaded is unclear: check first."""
-    body = details(title, caption)
+def upload(url, title, caption, short=True):
+    """Send the video at `url` (or a list of urls, one file in pieces) to YouTube and return its id. Any error other than NotUploaded is unclear: check first."""
+    body = details(title, caption, short)
     token = sign_in()
-    video = _before_upload(lambda: requests.get(url, timeout=120), "fetching the video").content
+    parts = [url] if isinstance(url, str) else url
+    video = b"".join([_before_upload(lambda u=u: requests.get(u, timeout=120), "fetching the video").content for u in parts])
     start = _before_upload(lambda: requests.post(
         UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"}, json=body, timeout=30,
         headers={"Authorization": f"Bearer {token}", "X-Upload-Content-Type": "video/mp4",
                  "X-Upload-Content-Length": str(len(video))}), "starting the upload")
-    r = requests.put(start.headers["Location"], data=video, timeout=600, headers={"Content-Type": "video/mp4"})
+    r = requests.put(start.headers["Location"], data=video, timeout=1800, headers={"Content-Type": "video/mp4"})
     if 400 <= r.status_code < 500:
         raise NotUploaded(f"upload: {r.status_code} {r.text[:300]}")
     r.raise_for_status()

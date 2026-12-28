@@ -1,6 +1,8 @@
 """Queue and auto-publish cartoon shorts (cartoon-shorts/) to Instagram and YouTube.
 
     python -m scripts.shorts add cartoon-shorts/stories/<slug> <video.mp4>   # on the Mac: upload + queue
+    python -m scripts.shorts long cartoon-shorts/stories/<slug> <video.mp4>  # on the Mac: a long, wide video for YouTube only
+    python -m scripts.shorts long-post                                       # shorts.yml with long=true: publish it
     python -m scripts.shorts list
     python -m scripts.shorts post [--dry-run]                                # shorts.yml: publish the next one on Instagram
     python -m scripts.shorts youtube [--dry-run]                             # shorts.yml: publish the next one on YouTube
@@ -38,6 +40,7 @@ from agents import _db, notify, youtube
 
 KEY = "shorts_queue"
 SLOTS_KEY = "shorts_slots"   # {app: last posting time used}
+LONG_KEY = "long_video"     # the one long video on its way to YouTube
 STATS_KEY = "shorts_stats"   # {slug: [{"at", "instagram", "youtube"}]}, one entry a day
 IST = timezone(timedelta(hours=5, minutes=30))
 SLOTS = ("20:30",)               # one a day (owner's decision, 2026-12-28); add times here to post more
@@ -244,6 +247,48 @@ def post_youtube(dry_run=False):
     return item
 
 
+def long(story, video):
+    """Upload a long video in pieces, because online storage takes 50 MB a file. Only for a video the owner has approved."""
+    now = json.loads(_db.get_config(LONG_KEY) or "{}")
+    if now and now["status"] != "posted":
+        raise SystemExit(f"{now['slug']} is still on its way")
+    slug = os.path.basename(os.path.normpath(story))
+    with open(os.path.join(story, "script.json")) as f:
+        title = json.load(f)["title"]
+    with open(os.path.join(story, "caption.txt")) as f:
+        caption = f.read().strip()
+    youtube.details(title, caption, short=False)
+    cover_url, parts = _db.upload_video(os.path.join(story, "cover.jpg"), content_type="image/jpeg"), []
+    with tempfile.TemporaryDirectory() as tmp, open(video, "rb") as f:
+        while piece := f.read(MAX_MB * 1024 * 1024):
+            path = os.path.join(tmp, f"{slug}.{len(parts):03d}.mp4")
+            with open(path, "wb") as out:
+                out.write(piece)
+            parts.append(_db.upload_video(path))
+            os.remove(path)
+    _db.set_config(LONG_KEY, json.dumps({"slug": slug, "title": title, "caption": caption, "parts": parts, "cover": cover_url,
+                                         "bytes": os.path.getsize(video), "status": "queued"}))
+    print(f"{slug}: {len(parts)} pieces online, ready for long-post")
+
+
+def long_post():
+    item = json.loads(_db.get_config(LONG_KEY) or "{}")
+    if item.get("status") != "queued":
+        raise SystemExit(f"no long video is ready ({item.get('status', 'none')})")
+    keep = lambda **k: (item.update(k), _db.set_config(LONG_KEY, json.dumps(item)))
+    keep(status="posting")  # a crash or unclear answer can never upload it twice
+    try:
+        video_id = youtube.upload(item["parts"], item["title"], item["caption"], short=False)
+    except youtube.NotUploaded as e:
+        keep(status="queued")
+        raise SystemExit(f"YouTube upload FAILED: {e}")
+    keep(status="posted", youtube_id=video_id)
+    print(f"On YouTube: https://www.youtube.com/watch?v={video_id}")
+    print("Cover:", youtube.set_cover(video_id, item["cover"], tries=90))
+    _db.delete_files(item["parts"] + [item["cover"]])
+    notify.send("New long video on YouTube", item["title"])
+
+
 def youtube_done(slug, video_id=None):
     queue = load()
     item = next((q for q in queue if q["slug"] == slug), None)
@@ -335,6 +380,10 @@ def main(argv):
             return
     if argv[:1] == ["add"] and len(argv) == 3:
         add(argv[1], argv[2])
+    elif argv[:1] == ["long"] and len(argv) == 3:
+        long(argv[1], argv[2])
+    elif argv == ["long-post"]:
+        long_post()
     elif argv == ["list"]:
         for q in load():
             print(q["status"], "youtube " + q.get("youtube", "waiting"), q["slug"], q["title"], sep="\t")

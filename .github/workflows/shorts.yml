@@ -20,6 +20,10 @@ on:
         description: "Only send this story's cover.jpg to YouTube again (for example emu-war)"
         type: string
         default: ""
+      long:
+        description: "Only publish the long YouTube video prepared with `scripts.shorts long`"
+        type: boolean
+        default: false
 
 concurrency: shorts
 
@@ -47,8 +51,18 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python -m scripts.shorts cover "$STORY"
+      - name: Publish the long video on YouTube
+        if: ${{ inputs.long }}
+        env:
+          SUPABASE_URL:          ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY:          ${{ secrets.SUPABASE_KEY }}
+          NTFY_TOPIC:            ${{ secrets.NTFY_TOPIC }}
+          YOUTUBE_CLIENT_ID:     ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python -m scripts.shorts long-post
       - name: Publish the next short
-        if: ${{ !inputs.cover }}
+        if: ${{ !inputs.cover && !inputs.long }}
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
@@ -57,7 +71,7 @@ jobs:
           NTFY_TOPIC:        ${{ secrets.NTFY_TOPIC }}
         run: python -m scripts.shorts post ${{ (github.event_name == 'schedule' || inputs.if_due) && '--if-due' || inputs.dry_run && '--dry-run' || '' }}
       - name: Publish the next short on YouTube
-        if: ${{ !cancelled() && !inputs.cover }}   # Instagram trouble must not hold up YouTube
+        if: ${{ !cancelled() && !inputs.cover && !inputs.long }}   # Instagram trouble must not hold up YouTube
         env:
           SUPABASE_URL:          ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY:          ${{ secrets.SUPABASE_KEY }}
@@ -67,7 +81,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python -m scripts.shorts youtube ${{ (github.event_name == 'schedule' || inputs.if_due) && '--if-due' || inputs.dry_run && '--dry-run' || '' }}
       - name: Record today's numbers, free storage
-        if: ${{ !cancelled() && !inputs.dry_run && !inputs.cover }}
+        if: ${{ !cancelled() && !inputs.dry_run && !inputs.cover && !inputs.long }}
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           YOUTUBE_API_KEY:   ${{ secrets.YOUTUBE_API_KEY }}
