@@ -1,0 +1,60 @@
+"""Upload a video to YouTube through the Data API, using a stored refresh token (scripts/youtube_login.py makes it).
+
+Since 2026-11-02 Google no longer locks uploads from unaudited projects as private, so these go public straight away.
+"""
+import os
+
+import requests
+
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
+SECRETS = ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN")
+
+
+class NotUploaded(Exception):
+    """YouTube certainly did not take the video, so trying again later is safe."""
+
+
+def configured():
+    return all(os.environ.get(k) for k in SECRETS)
+
+
+def details(title, caption):
+    """The video's listing. YouTube rejects < and >, and allows 100 characters of title and 5000 bytes of text."""
+    clean = lambda s: s.replace("<", "").replace(">", "").strip()
+    title, text = clean(title), clean(caption)
+    if "#shorts" not in text.lower():
+        text += " #shorts"
+    if not title or len(title) > 100 or len(text.encode()) > 5000:
+        raise NotUploaded("title must be 1-100 characters and the description at most 5000 bytes")
+    return {"snippet": {"title": title, "description": text, "categoryId": "27", "defaultLanguage": "en"},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+
+
+def _before_upload(call, what):
+    """Run a request that comes before the video is sent: any failure here means nothing was uploaded."""
+    try:
+        r = call()
+    except requests.RequestException as e:
+        raise NotUploaded(f"{what}: {type(e).__name__}") from None
+    if r.status_code != 200:
+        raise NotUploaded(f"{what}: {r.status_code} {r.text[:300]}")
+    return r
+
+
+def upload(url, title, caption):
+    """Send the video at `url` to YouTube and return its id. Any error other than NotUploaded is unclear: check first."""
+    body = details(title, caption)
+    token = _before_upload(lambda: requests.post(TOKEN_URL, timeout=30, data={
+        "client_id": os.environ["YOUTUBE_CLIENT_ID"], "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"],
+        "refresh_token": os.environ["YOUTUBE_REFRESH_TOKEN"], "grant_type": "refresh_token"}), "sign-in").json()["access_token"]
+    video = _before_upload(lambda: requests.get(url, timeout=120), "fetching the video").content
+    start = _before_upload(lambda: requests.post(
+        UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"}, json=body, timeout=30,
+        headers={"Authorization": f"Bearer {token}", "X-Upload-Content-Type": "video/mp4",
+                 "X-Upload-Content-Length": str(len(video))}), "starting the upload")
+    r = requests.put(start.headers["Location"], data=video, timeout=600, headers={"Content-Type": "video/mp4"})
+    if 400 <= r.status_code < 500:
+        raise NotUploaded(f"upload: {r.status_code} {r.text[:300]}")
+    r.raise_for_status()
+    return r.json()["id"]

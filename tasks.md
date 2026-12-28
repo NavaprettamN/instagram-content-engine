@@ -24,7 +24,6 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [ ] Make the next history short
 - [x] Dancing Plague posted on Instagram 2026-12-28, by hand: the 13:00 IST timer had not started by 13:52
 - [ ] Confirm the `shorts.yml` timer works: the marathon short should post at the 17:30 IST slot on 2026-12-28. If timers keep failing, start the workflow another way
-- [ ] Put the marathon short on YouTube after Emu War (user drags the file in)
 - [ ] User target: 4 shorts a day (posting slots are set; production needs to ramp up)
 - [x] Profile picture (emu in hat) live on the page 2026-12-28
 - [x] Page renamed to @themajoremu (was @contentengine2) on 2026-12-28; name, bio and config updated
@@ -33,9 +32,10 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] Notion project page cleared and rewritten for the cartoon shorts (2026-12-28)
 - [x] YouTube channel "The Major Emu" created 2026-12-28: https://www.youtube.com/@themajoremu (picture, description, Instagram link)
 - [x] First YouTube Short is public: The City That Could Not Stop Dancing (2026-12-28)
-- [ ] Second YouTube Short: Emu War. The browser upload tool takes files up to 10 MB, so the user drags the file into YouTube Studio; title and description need user approval before it goes public
+- [ ] Emu War and the marathon short go to YouTube by themselves once it is connected (first real upload: check it is public)
 - [ ] User: verify the phone number in YouTube Studio (Settings > Channel > Feature eligibility)
-- [ ] Automatic YouTube uploads: API uploads stay private until Google audits the app; apply once some videos are up
+- [x] Automatic YouTube uploads built and tested against a stand-in (`agents/youtube.py`, `scripts/youtube_login.py`, step in `shorts.yml`). Google dropped the private lock on unaudited projects on 2026-11-02, so no audit is needed
+- [ ] Connect YouTube: user makes a Google Cloud project with YouTube Data API v3 and a Desktop app key, publishes the app to production, then runs `scripts.youtube_login`
 - [x] Removed unused AI-era files: docs diagrams, carousel templates, sfx, two old scripts
 - [ ] Check the 2027-01-01 `refresh_token.yml` run succeeds (first run with `GH_PAT`)
 - [ ] Update the Instagram profile name/bio text by hand (the API cannot)

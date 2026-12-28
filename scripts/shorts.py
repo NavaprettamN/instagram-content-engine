@@ -1,11 +1,14 @@
-"""Queue and auto-publish cartoon shorts (cartoon-shorts/) to Instagram.
+"""Queue and auto-publish cartoon shorts (cartoon-shorts/) to Instagram and YouTube.
 
     python -m scripts.shorts add cartoon-shorts/stories/<slug> <video.mp4>   # on the Mac: upload + queue
     python -m scripts.shorts list
-    python -m scripts.shorts post [--dry-run]                                # shorts.yml: publish the next one
+    python -m scripts.shorts post [--dry-run]                                # shorts.yml: publish the next one on Instagram
+    python -m scripts.shorts youtube [--dry-run]                             # shorts.yml: publish the next one on YouTube
+    python -m scripts.shorts youtube-done <slug>                             # it is on YouTube already, do not upload it
 
 The queue is JSON in Supabase config `shorts_queue`. A short is marked "posting" BEFORE the publish call, so a crash
 or an unclear answer can never post it twice: it stays "posting" until a person checks the profile and re-queues it.
+YouTube keeps its own mark per short (`youtube`: missing = waiting), so trouble on one site never holds up the other.
 """
 import json
 import os
@@ -15,7 +18,7 @@ import tempfile
 
 import yaml
 
-from agents import _db, notify
+from agents import _db, notify, youtube
 
 KEY = "shorts_queue"
 MAX_MB = 48      # Supabase free tier rejects files over 50 MB
@@ -94,12 +97,57 @@ def post(publisher, dry_run=False):
     return item
 
 
+def post_youtube(dry_run=False):
+    if not youtube.configured():
+        print("YouTube is not connected yet (scripts/youtube_login.py), skipping.")
+        return None
+    queue = load()
+    stuck = [q["slug"] for q in queue if q.get("youtube") == "posting"]
+    if stuck:
+        notify.send("YouTube short needs a check", f"Unclear whether these were uploaded: {', '.join(stuck)}")
+        raise SystemExit(f"unconfirmed upload, check YouTube Studio first: {stuck}")
+    item = next((q for q in queue if not q.get("youtube")), None)
+    if item is None:
+        print("Nothing waiting for YouTube.")
+        return None
+    print(f"Next on YouTube: {item['title']}")
+    if dry_run:
+        return item
+    item["youtube"] = "posting"
+    save(queue)
+    try:
+        video_id = youtube.upload(item["url"], item["title"], item["caption"])
+    except youtube.NotUploaded as e:
+        del item["youtube"]  # nothing went live: safe to try again next run
+        save(queue)
+        notify.send("YouTube upload failed", f"{item['title']}: {str(e)[:200]}")
+        raise SystemExit(f"YouTube upload FAILED: {e}")
+    item.update(youtube="posted", youtube_id=video_id)
+    save(queue)
+    print(f"On YouTube: https://www.youtube.com/shorts/{video_id}")
+    notify.send("New short on YouTube", item["title"])
+    return item
+
+
+def youtube_done(slug):
+    queue = load()
+    item = next((q for q in queue if q["slug"] == slug), None)
+    if item is None:
+        raise SystemExit(f"{slug} is not in the queue")
+    item["youtube"] = "posted"
+    save(queue)
+
+
 def main(argv):
     if argv[:1] == ["add"] and len(argv) == 3:
         add(argv[1], argv[2])
     elif argv == ["list"]:
         for q in load():
-            print(q["status"], q["slug"], q["title"], sep="\t")
+            print(q["status"], "youtube " + q.get("youtube", "waiting"), q["slug"], q["title"], sep="\t")
+    elif argv[:1] == ["youtube"]:
+        post_youtube(dry_run="--dry-run" in argv)
+    elif argv[:1] == ["youtube-done"] and len(argv) == 2:
+        youtube_done(argv[1])
     elif argv[:1] == ["post"]:
         from agents.publishing_agent import PublishingAgent
         with open("config.yaml") as f:

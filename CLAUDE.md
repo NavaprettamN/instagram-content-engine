@@ -14,6 +14,9 @@ cd dashboard-web && npm install && npm run dev   # http://localhost:3000
 # Build + publish one meme reel (the whole content pipeline)
 python -m scripts.post_meme
 
+# Connect the YouTube channel (once, needs the owner to sign in)
+python -m scripts.youtube_login <client_secret.json>
+
 # Refresh the IGAA token and print to stdout (used by refresh_token.yml)
 python -m scripts.refresh_token
 ```
@@ -22,7 +25,8 @@ python -m scripts.refresh_token
 
 Instagram account of **history cartoon shorts** (user decision 2026-12-28). Videos are
 made on the Mac in `cartoon-shorts/` (see its README), approved by the user, queued with
-`python -m scripts.shorts add`, and `shorts.yml` posts up to four a day. Every claim
+`python -m scripts.shorts add`, and `shorts.yml` posts up to four a day to Instagram and,
+once connected, YouTube (`agents/youtube.py`). Every claim
 in a script needs a row in the story's `sources.md`. History first; other topics later.
 
 The Reddit meme pipeline below still works but is unscheduled (`meme.yml` is manual only).
@@ -95,6 +99,7 @@ SUPABASE_KEY            # Supabase service_role key (not anon)
 JAMENDO_CLIENT_ID       # Jamendo API (MusicAgent reel music) — optional; unset = silent reels
 GROQ_API_KEY            # Free LLM fallback when Gemini 429s (agents/_llm.py) — no card
 NTFY_TOPIC / DISCORD_WEBHOOK / SLACK_WEBHOOK  # Optional post notifications (agents/notify.py)
+YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / YOUTUBE_REFRESH_TOKEN  # YouTube uploads; set by scripts/youtube_login.py
 GH_PAT                  # GitHub PAT with secrets:write — only for refresh_token.yml
 IMGBB_API_KEY           # Legacy image hosting (unused since carousel pipeline removed)
 META_APP_ID / META_APP_SECRET  # Legacy; not used by current publish/refresh flow

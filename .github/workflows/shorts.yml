@@ -35,3 +35,13 @@ jobs:
           SUPABASE_KEY:      ${{ secrets.SUPABASE_KEY }}
           NTFY_TOPIC:        ${{ secrets.NTFY_TOPIC }}
         run: python -m scripts.shorts post ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Publish the next short on YouTube
+        if: ${{ !cancelled() }}   # Instagram trouble must not hold up YouTube
+        env:
+          SUPABASE_URL:          ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY:          ${{ secrets.SUPABASE_KEY }}
+          NTFY_TOPIC:            ${{ secrets.NTFY_TOPIC }}
+          YOUTUBE_CLIENT_ID:     ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python -m scripts.shorts youtube ${{ inputs.dry_run && '--dry-run' || '' }}
