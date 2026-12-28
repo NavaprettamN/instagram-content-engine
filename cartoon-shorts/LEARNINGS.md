@@ -27,6 +27,15 @@ Marks: (app) the company says it, (study) outside data, (ours) our numbers, (tes
     strange, told in English. Compare reach with the others (test).
 11. Change one thing at a time and write in the scoreboard what was tested.
 
+## Long videos
+
+- The owner watched the first one (Emu War, about 7 minutes) and found it nice but boring, and missed an intro and an outro (ours, 2026-12-28).
+- To try next time, one idea is not proof: more places and looks (ours stayed in the same field), a surprise or a question every
+  20 to 30 seconds, fewer scenes of standing and talking, shorter total length.
+- Order: hook first, then the 4 s channel intro, then the title. End with the 16 s channel outro. Both are in `src/brand/`, with
+  sound from `scripts/mix_brand.py`. Move the chapter times in caption.txt by 4 s after the intro.
+- Post with `python -m scripts.shorts long <story> <video>`, then `gh workflow run shorts.yml -f long=true`.
+
 ## Targets (ours, neither app publishes any)
 
 - Instagram: under 30% skip at the start; more than half of the video watched; 1 send per 100 people reached.
@@ -63,9 +72,10 @@ These are very few views: hints, not proof.
 
 | Risk | What we do |
 |---|---|
-| GitHub starts timers late or not at all | `shorts.yml` asks every half hour at :13 and :43; any run catches up within 3 hours |
+| GitHub starts timers late or not at all | Supabase starts the job at 20:31 IST and every half hour to 23:01 (`scripts/timer.sql`); a second run posts nothing |
+| The timer's GitHub key (`github_timer_key` in Supabase Vault) runs out or is missing | Nothing gets posted. Make a new key and replace it in Vault |
 | GitHub turns timers off after 60 days without a commit | Every run switches them on again |
-| Instagram sign-in ends after about 60 days | Renewed on the 1st of each month (`refresh_token.yml`, needs `GH_PAT`) |
+| Instagram sign-in ends after about 60 days | Renewed on the 1st and 15th, started by Supabase (`refresh_token.yml`, needs `GH_PAT`) |
 | YouTube sign-in is withdrawn (password change, access removed) | Upload fails with "sign-in"; run `scripts/youtube_login.py` again |
 | A post goes out twice | Marked "posting" first; unclear answers stop that app until someone looks |
 | Instagram cannot fetch the video | Sent again under a new link |
@@ -73,7 +83,7 @@ These are very few views: hints, not proof.
 | Supabase free storage is 1 GB | A video is deleted there once it is live on both apps |
 | Supabase pauses unused free projects | The timer reads it every day |
 | YouTube cover refused | Needs a phone-verified channel; the video still goes up |
-| Upload limits | YouTube 100 uploads a day per project; Instagram at least 50 posts a day. We use 4 |
+| Upload limits | YouTube 100 uploads a day per project; Instagram at least 50 posts a day. We use 1 |
 | Mass-made, repetitive videos | Cannot earn on YouTube. Each story gets its own look and script |
 
 ## Growth research, 2026-12-28 (accounts, how many, long videos, styles)
