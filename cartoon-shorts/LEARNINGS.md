@@ -56,6 +56,11 @@ Marks: (app) the company says it, (study) outside data, (ours) our numbers, (tes
 
 These are very few views: hints, not proof.
 
+The owner's favourite so far is the Great Hedge (2026-12-28): "Amazing video. Good hook and good story as well." What it has: the whole strange
+fact in the first sentence, a picture of it on frame 1, a joke in almost every line, a problem that gets sillier, and a small
+twist at the end (three years of searching for a bump). Use it as the pattern, with a different look and structure each time. Check
+its numbers against the others before calling it proof.
+
 ## Story ideas (check facts first)
 
 - **The Nawab who threw a royal wedding for his dog** (Junagadh, India). Invited the Viceroy, who refused. Fled in 1947 with his
