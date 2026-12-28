@@ -22,7 +22,8 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] First history short posted 2026-12-28: https://www.instagram.com/reel/Dhet1dxt_cV/
 - [ ] Queue is empty: make the next history short
 - [ ] User target: 4 shorts a day (posting slots are set; production needs to ramp up)
-- [ ] Profile picture is ready at `cartoon-shorts/out/avatar/profile.png` (needs the page login)
+- [x] Profile picture (emu in hat) live on the page 2026-12-28
+- [ ] Rename the page to a topic-neutral name (user to choose), then update the handle in config/code
 - [x] Removed unused AI-era files: docs diagrams, carousel templates, sfx, two old scripts
 - [ ] Check the 2027-01-01 `refresh_token.yml` run succeeds (first run with `GH_PAT`)
 - [ ] Update the Instagram profile name/bio text by hand (the API cannot)
