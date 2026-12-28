@@ -4,8 +4,10 @@ Plain-English guide to **what breaks, where to fix it, and what to update going 
 For architecture/code details see `CLAUDE.md`; for the roadmap see `tasks.md`.
 
 > **2026-07-11:** the AI/value-content pipeline (research → generate → publish,
-> clips, stories) was removed. The page is a **Reddit meme account**; `meme.yml`
-> is the only content pipeline.
+> clips, stories) was removed.
+>
+> **2026-12-28:** the page is now **history cartoon shorts**. `shorts.yml` posts the next queued video (up to four a
+> day); videos are made in `cartoon-shorts/`. `meme.yml` is manual only.
 
 ---
 
@@ -15,7 +17,8 @@ A set of **GitHub Actions cron jobs** (no server) run the whole thing:
 
 | Workflow | When | What it does | Can break if… |
 |---|---|---|---|
-| `meme.yml` | daily 06:00 & 15:00 UTC | Reddit memes → reel (alternates video/images) → auto-publish + story repost | meme-api.com / Reddit RSS down, Meta token, Jamendo |
+| `shorts.yml` | 03:00, 07:30, 12:00, 15:00 UTC | posts the next queued cartoon short | queue empty, Meta token, Supabase paused |
+| `meme.yml` | manual only | Reddit memes → reel (alternates video/images) → auto-publish + story repost | meme-api.com / Reddit RSS down, Meta token, Jamendo |
 | `comment_reply.yml` | every 2h | Gemini replies to new comments | Gemini quota, Meta token |
 | `analytics.yml` | weekly Sun 20:00 | metrics → AI analysis, best-hours, follower trend | Gemini quota, Meta token |
 | `linkbio.yml` | daily 06:00 UTC | rebuilds the GitHub Pages bio funnel | Meta token (latest-post link) |

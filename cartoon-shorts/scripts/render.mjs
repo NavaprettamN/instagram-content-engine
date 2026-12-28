@@ -9,7 +9,7 @@ const composition = await selectComposition({ serveUrl, id, ...base });
 console.log("bundled", (Date.now() - t0) / 1000, "s; frames", composition.durationInFrames);
 if (mode === "stills") {
   fs.mkdirSync(out, { recursive: true });
-  const cuts = [...composition.props.cuts, composition.durationInFrames], frames = !a || a === "auto" ? cuts.slice(0, -1).flatMap((c, i) => [0.3, 0.88].map((k) => Math.round(c + (cuts[i + 1] - c) * k))) : a.split(",").map(Number);
+  const cuts = [...(composition.props.cuts ?? [0]), composition.durationInFrames], frames = !a || a === "auto" ? cuts.slice(0, -1).flatMap((c, i) => [0.3, 0.88].map((k) => Math.round(c + (cuts[i + 1] - c) * k))) : a.split(",").map(Number);
   const todo = frames.slice(), puppeteerInstance = await openBrowser("chrome", { browserExecutable, chromiumOptions });
   await Promise.all([0, 1, 2].map(async () => { for (let f; (f = todo.shift()) !== undefined; ) await renderStill({ composition, serveUrl, frame: f, output: path.join(out, `f${String(f).padStart(4, "0")}.jpg`), imageFormat: "jpeg", jpegQuality: 98, scale: Number(b ?? 0.4), puppeteerInstance, ...base, onBrowserLog: (l) => { if (l.type === "error" && !/MultipleRender/.test(l.text)) console.log("frame", f, l.text.slice(0, 200), JSON.stringify(l.stackTrace?.slice(0, 6).map((x) => x.lineNumber + ":" + x.columnNumber))); } }); }));
   await puppeteerInstance.close({ silent: true });

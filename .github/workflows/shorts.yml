@@ -1,9 +1,12 @@
 name: Cartoon Shorts — auto-publish
 
-# Publishes the next queued cartoon short, one a day. Videos are rendered on the Mac and queued with
+# Publishes the next queued cartoon short, up to four a day. Videos are rendered on the Mac and queued with
 # `python -m scripts.shorts add`; an empty queue posts nothing.
 on:
   schedule:
+    - cron: "0 3 * * *"    # 08:30 IST
+    - cron: "30 7 * * *"   # 13:00 IST
+    - cron: "0 12 * * *"   # 17:30 IST
     - cron: "0 15 * * *"   # 20:30 IST
   workflow_dispatch:
     inputs:
