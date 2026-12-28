@@ -123,7 +123,8 @@ def render_bio(cfg, has_tools, has_guide):
         ext = "" if url in ("tools.html", "guide.html") else ' target="_blank" rel="noopener"'
         buttons.append(f'  <a class="btn" href="{html.escape(url)}"{ext}>{label}</a>')
     profile = html.escape(bio.get("profile_url", "#"))
-    footer = f'<a href="{profile}" target="_blank" rel="noopener">@ Follow on Instagram</a>'
+    footer = (f'<a href="{profile}" target="_blank" rel="noopener">@ Follow on Instagram</a>'
+              '<br><br><a href="privacy.html">Privacy</a>')
     return _shell(cfg.get("brand_colors", {}), bio.get("title", ""),
                   bio.get("tagline", ""), "\n".join(buttons), footer)
 
@@ -182,6 +183,34 @@ def render_guide(cfg, tools):
     return page.replace("</style>", extra + "</style>")  # inject guide-only CSS
 
 
+PRIVACY = [
+    ("This website", "It has no sign-up, no forms and no tracking of its own. It is hosted on GitHub Pages, "
+                     "and GitHub may log visits as described in its own privacy statement."),
+    ("The Major Emu Uploads app", "This is a private tool with one user: the owner of The Major Emu. It puts the "
+                                  "owner's own videos on the owner's own YouTube channel, using YouTube API Services."),
+    ("What the app uses", "The owner's permission to upload videos, and the name of the channel, to check it is the "
+                          "right one. The sign-in is kept in encrypted storage. Nothing is collected from viewers, "
+                          "and nothing is sold or shared."),
+    ("Removing access", 'The owner can remove the app at any time in '
+                        '<a href="https://myaccount.google.com/permissions">Google account permissions</a>.'),
+    ("Google and YouTube", 'See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the '
+                           '<a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.'),
+]
+
+
+def render_privacy(cfg):
+    """Google asks for this page before the YouTube upload app may go live."""
+    profile = html.escape(cfg.get("link_in_bio", {}).get("profile_url", "#"))
+    accent = cfg.get("brand_colors", {}).get("accent", "#e94560")
+    parts = PRIVACY + [("Questions", f'Send a message to <a href="{profile}">The Major Emu on Instagram</a>.')]
+    body = "\n".join(f'  <div class="part"><h2>{h}</h2><p>{t}</p></div>' for h, t in parts)
+    page = _shell(cfg.get("brand_colors", {}), "Privacy", "The Major Emu. Last updated 28 December 2026.", body,
+                  '<a href="index.html">&larr; Back</a>')
+    return page.replace("</style>", f"  .part {{ text-align:left; margin:22px 0; line-height:1.5; }}\n"
+                                    f"  .part h2 {{ font-size:1.05rem; margin-bottom:6px; }}\n"
+                                    f"  .part a {{ color:{accent}; }}\n</style>")
+
+
 def main():
     cfg = yaml.safe_load(open("config.yaml"))
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -192,6 +221,9 @@ def main():
     with open(os.path.join(OUT_DIR, "index.html"), "w") as f:
         f.write(render_bio(cfg, has_tools, has_guide))
     print(f"build_linkbio: wrote {OUT_DIR}/index.html")
+    with open(os.path.join(OUT_DIR, "privacy.html"), "w") as f:
+        f.write(render_privacy(cfg))
+    print(f"build_linkbio: wrote {OUT_DIR}/privacy.html")
     if has_tools:
         with open(os.path.join(OUT_DIR, "tools.html"), "w") as f:
             f.write(render_tools(cfg))
