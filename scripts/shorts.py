@@ -13,8 +13,9 @@
 `post` and `youtube` take --if-due: publish only when a posting time has passed that has not been used yet. GitHub's timer
 starts late or not at all, so shorts.yml asks every half hour and any run can catch up.
 
-A new short waits as "review" until the owner taps "Post it" in the ntfy message (or `approve`). The buttons send their
-answer to a second ntfy topic, <NTFY_TOPIC>-answers, which every run reads first.
+A new short waits as "review" until the owner taps "Post it" in the ntfy message (or `approve`), or until AUTO_YES has
+passed without an answer (owner's decision, 2026-12-28). "Do not post" still works until it is out. The buttons send
+their answer to a second ntfy topic, <NTFY_TOPIC>-answers, which every run reads first.
 
 The queue is JSON in Supabase config `shorts_queue`. A short is marked "posting" BEFORE the publish call, so a crash
 or an unclear answer can never post it twice: it stays "posting" until a person checks the profile and re-queues it.
@@ -42,6 +43,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 SLOTS = ("08:30", "13:00", "17:30", "20:30")
 LATE = timedelta(hours=3)    # a posting time missed by more than this is skipped
 WAITING = ("review", "rejected")
+AUTO_YES = timedelta(hours=12)
 OUT = "cartoon-shorts/out"
 MAX_MB = 48      # Supabase free tier rejects files over 50 MB
 CAPTION_MAX = 2200
@@ -114,7 +116,8 @@ def add(story, video):
     seconds = float(subprocess.check_output(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
     item = {"slug": slug, "title": title, "caption": caption, "url": url, "cover": cover_url, "status": "review",
-            "seconds": round(seconds), "code": secrets.token_hex(4)}
+            "seconds": round(seconds), "code": secrets.token_hex(4),
+            "asked": datetime.now(IST).isoformat(timespec="seconds")}
     save(load() + [item])
     told = ask(item)
     print(f"{slug} is waiting for a yes{' (sent to the phone)' if told else ''}: {url}")
@@ -127,14 +130,18 @@ def ask(item):
     button = lambda label, word: {"action": "http", "label": label, "url": f"https://ntfy.sh/{topic}-answers",
                                   "method": "POST", "body": f"{word} {item['code']}", "clear": True}
     return requests.post("https://ntfy.sh/", timeout=15, json={
-        "topic": topic, "title": "New short: post it?", "message": f"{item['title']}\nTap to watch.", "click": item["url"],
+        "topic": topic, "title": "New short: post it?", "message": f"{item['title']}\nTap to watch. No answer in {AUTO_YES.seconds // 3600} hours means yes.", "click": item["url"],
         "actions": [button("Post it", "yes"), button("Do not post", "no"),
                     {"action": "view", "label": "Watch", "url": item["url"]}]}).ok
 
 
+def can_change(item):
+    return item["status"] in WAITING or (item["status"] == "queued" and not item.get("youtube"))
+
+
 def answer(slug, yes):
     queue = load()
-    item = next((q for q in queue if q["slug"] == slug and q["status"] in WAITING), None)
+    item = next((q for q in queue if q["slug"] == slug and can_change(q)), None)
     if item is None:
         raise SystemExit(f"{slug} is not waiting for an answer")
     item["status"] = "queued" if yes else "rejected"
@@ -143,9 +150,10 @@ def answer(slug, yes):
 
 
 def read_answers():
-    """Apply the taps from the phone. Codes are random per short, so nothing else on the topic can match."""
-    topic, waiting = os.environ.get("NTFY_TOPIC"), {q["code"]: q["slug"] for q in load() if q["status"] == "review"}
-    if not topic or not waiting:
+    """Apply the taps from the phone, then the 12-hour rule. Codes are random per short, so nothing else on the topic can
+    match. If the phone's answers cannot be read, nobody's silence counts as a yes."""
+    topic, asked = os.environ.get("NTFY_TOPIC"), [q for q in load() if q.get("code") and q["status"] in ("review", "queued") and can_change(q)]
+    if not topic or not asked:
         return
     try:
         r = requests.get(f"https://ntfy.sh/{topic}-answers/json", params={"poll": 1, "since": "all"}, timeout=15)
@@ -155,8 +163,13 @@ def read_answers():
         print(f"Could not read the phone's answers: {type(e).__name__}")
         return
     last = {w[1]: w[0] for w in words if len(w) == 2 and w[0] in ("yes", "no")}
-    for code in waiting.keys() & last.keys():
-        answer(waiting[code], last[code] == "yes")
+    for q in asked:
+        said = last.get(q["code"])
+        if said == "no" or (said == "yes" and q["status"] == "review"):
+            answer(q["slug"], said == "yes")
+        elif not said and q["status"] == "review" and datetime.now(IST) - datetime.fromisoformat(q["asked"]) >= AUTO_YES:
+            print("No answer in time, so it counts as a yes.")
+            answer(q["slug"], True)
 
 
 def post(publisher, dry_run=False):

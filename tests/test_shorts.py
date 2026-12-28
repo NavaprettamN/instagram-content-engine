@@ -3,7 +3,7 @@ import json
 import os
 import tempfile
 import unittest
-from datetime import datetime
+from datetime import datetime, timedelta
 from unittest import mock
 
 from scripts import shorts
@@ -13,7 +13,7 @@ at = lambda text: datetime.strptime(text, "%Y-%m-%d %H:%M").replace(tzinfo=short
 
 class Shorts(unittest.TestCase):
     def setUp(self):
-        item = lambda slug, **k: {"slug": slug, "title": slug, "caption": "c", "url": f"https://x/{slug}.mp4", "code": slug + "1", **k}
+        item = lambda slug, **k: {"slug": slug, "title": slug, "caption": "c", "url": f"https://x/{slug}.mp4", "code": slug + "1", "asked": shorts.datetime.now(shorts.IST).isoformat(), **k}
         self.store = {"shorts_queue": json.dumps([item("live", status="posted", youtube="posted", cover="https://x/live.jpg"),
                                                   item("new", status="review"), item("ready", status="queued")])}
         self.slot = "2026-12-28 17:30"
@@ -65,7 +65,33 @@ class Shorts(unittest.TestCase):
         self.assertEqual(self.status()["new"], "review")
         self.phone("no new1", "yes new1")  # the last tap counts
         self.assertEqual(self.status()["new"], "queued")
-        self.phone("no new1")              # too late to change by phone
+        self.phone("no new1")              # a no still counts until it is out
+        self.assertEqual(self.status()["new"], "rejected")
+        self.phone("no live1")
+        self.assertEqual(self.status()["live"], "posted")
+
+    def test_silence_is_a_yes_after_12_hours(self):
+        def waited(hours):
+            queue = shorts.load()
+            queue[1]["asked"] = (shorts.datetime.now(shorts.IST) - timedelta(hours=hours)).isoformat()
+            shorts.save(queue)
+        waited(11.9)
+        self.phone()
+        self.assertEqual(self.status()["new"], "review")
+        waited(12.1)
+        with mock.patch.object(shorts.requests, "get", side_effect=shorts.requests.ConnectionError):
+            shorts.read_answers()          # we cannot know whether there was a no
+        self.assertEqual(self.status()["new"], "review")
+        self.phone("no new1")
+        self.assertEqual(self.status()["new"], "rejected")
+        self.phone()                       # a no is final
+        self.assertEqual(self.status()["new"], "rejected")
+
+    def test_silence_queues_it(self):
+        queue = shorts.load()
+        queue[1]["asked"] = "2026-01-01T00:00:00+05:30"
+        shorts.save(queue)
+        self.phone()
         self.assertEqual(self.status()["new"], "queued")
 
     def test_only_shorts_live_on_both_sites_are_deleted(self):
