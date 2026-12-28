@@ -12,6 +12,14 @@ on:
         description: "Show the next short without posting it"
         type: boolean
         default: true
+      if_due:
+        description: "Post only if a posting time is due (for a backup timer, with dry_run off)"
+        type: boolean
+        default: false
+      cover:
+        description: "Only send this story's cover.jpg to YouTube again (for example emu-war)"
+        type: string
+        default: ""
 
 concurrency: shorts
 
@@ -29,16 +37,27 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Send a cover to YouTube
+        if: ${{ inputs.cover }}
+        env:
+          STORY:                 ${{ inputs.cover }}
+          SUPABASE_URL:          ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY:          ${{ secrets.SUPABASE_KEY }}
+          YOUTUBE_CLIENT_ID:     ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python -m scripts.shorts cover "$STORY"
       - name: Publish the next short
+        if: ${{ !inputs.cover }}
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           SUPABASE_URL:      ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY:      ${{ secrets.SUPABASE_KEY }}
           NTFY_TOPIC:        ${{ secrets.NTFY_TOPIC }}
-        run: python -m scripts.shorts post ${{ github.event_name == 'schedule' && '--if-due' || inputs.dry_run && '--dry-run' || '' }}
+        run: python -m scripts.shorts post ${{ (github.event_name == 'schedule' || inputs.if_due) && '--if-due' || inputs.dry_run && '--dry-run' || '' }}
       - name: Publish the next short on YouTube
-        if: ${{ !cancelled() }}   # Instagram trouble must not hold up YouTube
+        if: ${{ !cancelled() && !inputs.cover }}   # Instagram trouble must not hold up YouTube
         env:
           SUPABASE_URL:          ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY:          ${{ secrets.SUPABASE_KEY }}
@@ -46,9 +65,9 @@ jobs:
           YOUTUBE_CLIENT_ID:     ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python -m scripts.shorts youtube ${{ github.event_name == 'schedule' && '--if-due' || inputs.dry_run && '--dry-run' || '' }}
+        run: python -m scripts.shorts youtube ${{ (github.event_name == 'schedule' || inputs.if_due) && '--if-due' || inputs.dry_run && '--dry-run' || '' }}
       - name: Record today's numbers, free storage
-        if: ${{ !cancelled() && !inputs.dry_run }}
+        if: ${{ !cancelled() && !inputs.dry_run && !inputs.cover }}
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           YOUTUBE_API_KEY:   ${{ secrets.YOUTUBE_API_KEY }}

@@ -255,6 +255,21 @@ def youtube_done(slug, video_id=None):
     save(queue)
 
 
+def cover(slug):
+    """Send the story's cover.jpg to YouTube again, for a short that is already there."""
+    item = next((q for q in load() if q["slug"] == slug and q.get("youtube_id")), None)
+    if item is None:
+        raise SystemExit(f"{slug} is not on YouTube")
+    url = _db.upload_video(os.path.join("cartoon-shorts", "stories", slug, "cover.jpg"), content_type="image/jpeg")
+    try:
+        result = youtube.set_cover(item["youtube_id"], url)
+    finally:
+        _db.delete_files([url])
+    print("Cover:", result)
+    if result != "set":
+        raise SystemExit(1)
+
+
 def on_both(item):
     return item["status"] == "posted" and item.get("youtube") == "posted"
 
@@ -329,6 +344,8 @@ def main(argv):
         post_youtube(dry_run="--dry-run" in argv)
     elif argv[:1] == ["youtube-done"] and len(argv) in (2, 3):
         youtube_done(*argv[1:])
+    elif argv[:1] == ["cover"] and len(argv) == 2:
+        cover(argv[1])
     elif argv[:1] == ["stats"]:
         stats(daily="--daily" in argv)
     elif argv == ["tidy"]:
