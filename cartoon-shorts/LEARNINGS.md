@@ -74,7 +74,7 @@ These are very few views: hints, not proof.
 |---|---|
 | GitHub starts timers late or not at all | Supabase starts the job at 20:31 IST and every half hour to 23:01 (`scripts/timer.sql`); a second run posts nothing |
 | The timer's GitHub key (`github_timer_key` in Supabase Vault) runs out or is missing | Nothing gets posted. Make a new key and replace it in Vault |
-| GitHub turns timers off after 60 days without a commit | Every run switches them on again |
+| GitHub turns its timers off after 60 days without a commit | Only the link page still uses one; every run switches it on again |
 | Instagram sign-in ends after about 60 days | Renewed on the 1st and 15th, started by Supabase (`refresh_token.yml`, needs `GH_PAT`) |
 | YouTube sign-in is withdrawn (password change, access removed) | Upload fails with "sign-in"; run `scripts/youtube_login.py` again |
 | A post goes out twice | Marked "posting" first; unclear answers stop that app until someone looks |

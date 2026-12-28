@@ -12,8 +12,8 @@
     python -m scripts.shorts tidy                                            # shorts.yml: free online storage
     python -m scripts.shorts clean                                           # on the Mac: delete videos that are live on both
 
-`post` and `youtube` take --if-due: publish only when a posting time has passed that has not been used yet. GitHub's timer
-starts late or not at all, so shorts.yml asks every half hour and any run can catch up.
+`post` and `youtube` take --if-due: publish only when a posting time has passed that has not been used yet. Supabase
+starts shorts.yml at 20:31 IST and every half hour until 23:01 (scripts/timer.sql), so a later run can catch up.
 
 A new short waits as "review" until the owner taps "Post it" in the ntfy message (or `approve`), or until AUTO_YES has
 passed without an answer (owner's decision, 2026-12-28). "Do not post" still works until it is out. The buttons send

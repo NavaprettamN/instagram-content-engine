@@ -1,12 +1,10 @@
 name: Refresh Meta Token
 
-# Re-exchanges the long-lived Meta token monthly so publishing never dies at the
+# Re-exchanges the long-lived Meta token twice a month so publishing never dies at the
 # ~60-day expiry. Requires a GH_PAT secret (a PAT with `secrets: write` on this
 # repo) — GITHUB_TOKEN cannot update repo secrets.
 
-on:
-  schedule:
-    - cron: "0 3 1 * *"  # 03:00 UTC on the 1st of each month
+on:   # started by Supabase on the 1st and 15th (scripts/timer.sql)
   workflow_dispatch:
 
 jobs:

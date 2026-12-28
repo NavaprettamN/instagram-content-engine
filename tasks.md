@@ -28,7 +28,8 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] User said yes on 2026-12-28 to the dog wedding short and then one long video; goal is $300 a month
 - [x] Dog wedding short (45 s, first pop-up book look, `src/dog-wedding/`): approved by the user 2026-12-28, Instagram on 29 December at 20:30
 - [x] First long video "The Great Emu War: The Full Story" (`stories/emu-war-long`, `src/emu-war-long/`, 6:52, 1920x1080): user watched it 2026-12-28: "nice but boring", approved for posting once it has an intro and outro. Both added (now 7:12), cover made. Live 2026-12-28: https://www.youtube.com/watch?v=tCuOz5H5UDI (sent with `scripts.shorts long`, then `shorts.yml` with `long=true`). Still to do by hand in YouTube Studio: end screen on the last 16 s
-- [ ] GitHub's timer started no run at all on 2026-12-28; bucket (Instagram) and marathon (YouTube) went out at 20:50 only because the Mac started the job. User chose Supabase as the only timer. Both timers are set up there (`scripts/timer.sql`); still missing: the GitHub key in Supabase Vault (`github_timer_key`), which only the user can make. Then test it and remove the `schedule` blocks from `shorts.yml` and `refresh_token.yml`. If there is no key by 29 December 20:30, start the job from the Mac
+- [x] Supabase is the only timer since 2026-12-28 (`scripts/timer.sql`; key `github_timer_key` in Vault, no expiry). It started a run by itself at 22:01 IST. GitHub's `schedule` removed from `shorts.yml` and `refresh_token.yml`
+- [ ] Check on 29 December after 20:31 IST: dog wedding on Instagram and bucket on YouTube, posted without help
 - [ ] User idea 2026-12-28: share video links in Telegram and other groups. Test one short in 3 to 5 groups that fit, compare views and watch time. Steps in the Notion to-do
 - [ ] Try other free boosts (Reddit, Stories, collab posts, Short linked to the long video, end screen, pinned question). No bought views or sub-for-sub. List in the Notion to-do
 - [ ] Compare "stayed to watch" per video on YouTube. Dancing Plague: 59% at 2.5 hours, 302 views. Goal 70%
@@ -37,7 +38,6 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] `shorts.yml` rebuilt 2026-12-28: asks every half hour whether a posting time is due, phone approval through ntfy, covers, numbers saved daily (`scripts.shorts stats`), online copies deleted once live on both apps, timers kept alive
 - [x] User decision 2026-12-28: one video a day at 20:30 IST (`SLOTS` in `scripts/shorts.py`)
 - [x] 2026-12-28 18:10: marathon on Instagram and Emu War on YouTube (RO1BMgqO1p8), run started by hand. First YouTube upload by the pipeline works; cover refused with 403, then accepted at 18:35 after the user verified the phone number (`scripts.shorts cover <slug>`)
-- [ ] Confirm a run with event `schedule` posts by itself (first chance 18:13 IST on 2026-12-28). If not, find another timer
 - [ ] User: ntfy app on the phone; one more YouTube sign-in for watch time (`yt-analytics.readonly`)
 - [x] User decision 2026-12-28: a video with no answer after 12 hours counts as a yes
 - [x] 317 old meme videos deleted from Supabase with the user's OK (1.7 GB down to 655 MB)
@@ -55,7 +55,7 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] Automatic YouTube uploads built and tested against a stand-in (`agents/youtube.py`, `scripts/youtube_login.py`, step in `shorts.yml`). Google dropped the private lock on unaudited projects on 2026-11-02, so no audit is needed
 - [x] YouTube connected 2026-12-28 (Google Cloud project `major-emu-uploads`, app in production, keys in GitHub secrets; 2-step verification now on for the page's Google account)
 - [x] Removed unused AI-era files: docs diagrams, carousel templates, sfx, two old scripts
-- [ ] Check the 2027-01-01 `refresh_token.yml` run succeeds (first run with `GH_PAT`)
+- [ ] Check the 2027-01-01 `refresh_token.yml` run succeeds (first run with `GH_PAT`). It failed in August, September and October, before the new keys
 - [ ] Update the Instagram profile name/bio text by hand (the API cannot)
 - [x] Account is history only: memes unscheduled, bio page re-themed
 
