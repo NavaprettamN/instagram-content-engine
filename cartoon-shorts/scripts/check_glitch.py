@@ -11,7 +11,7 @@ for i in range(len(a)):
         l, r = i-1, i+q
         if l < 0 or r >= len(a): continue
         out = min(min(d(k, l), d(k, r)) for k in range(i, i+q))
-        if out > TH and out > 2.5*d(l, r): bad += [(k, round(out, 1), round(d(l, r), 1)) for k in range(i, i+q)]
+        if out > TH and out > 1.6*d(l, r): bad += [(k, round(out, 1), round(d(l, r), 1)) for k in range(i, i+q)]
 bad = sorted({b[0]: b for b in bad}.values()); print(len(a), "frames; suspect (frame, difference, neighbours):", bad)
 print("first/last frame vs neighbour:", round(d(0, 1), 1), round(d(-1, -2), 1))
 print("FRAMES="+",".join(str(b[0]) for b in bad))

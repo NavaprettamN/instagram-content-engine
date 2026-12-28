@@ -22,15 +22,20 @@ ffmpeg and Google Chrome are also needed.
 ## Make a video
 
 1. `stories/<slug>/script.json`: narration lines. `sources.md`: one row per factual claim.
+   Opening check: the first frame shows the conflict and makes sense muted; a headline of 3 to 7 words is on it from frame
+   0 (`title` in `makeFilm`); no slow build-up; the video delivers what the headline promises.
 2. `.venv/bin/python scripts/voice.py stories/<slug>` writes `voice.wav` and word timings.
 3. `src/<slug>/Film.tsx`: the shots, keyed to spoken words with `at("line", "word")`. Register it in `src/index.tsx`.
 4. `node scripts/render.mjs stills <Comp> out/test auto 0.35` renders two stills per shot. Check them.
 5. `.venv/bin/python scripts/mix.py stories/<slug> out/<slug>` makes the soundtrack. Its cues are written for emu-war;
-   a new story needs its own.
+   a new story needs its own (see `scripts/mix_dancing_plague.py`).
 6. `node scripts/render.mjs video <Comp> "out/<slug>/<Title>.mp4" out/<slug>/mix.wav`
 7. `scripts/repair.sh <Comp> <video.mp4>`: always run it. Long renders can contain single corrupted frames (13 of 1969
    in the first video); this finds them, re-renders them and splices them in.
 8. `.venv/bin/python scripts/check_audio.py stories/<slug> <video.mp4>` checks that speech is clear and captions are in sync.
+
+New films should use `makeFilm` in `src/lib/film.tsx` (camera, lens, light, captions) and give it shots and a set; copy
+`src/dancing-plague/`. `src/lib/dance.ts` has dancing people and crowds, `town.ts` a medieval street, square and country.
 
 Reusable: `src/lib` (people, emu, cards, captions) and `src/emu-war/world.ts` (outback set, truck, gun, effects).
 The other files in `scripts/` are the skill's own tools.

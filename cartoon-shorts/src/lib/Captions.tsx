@@ -15,6 +15,16 @@ export const chunk = (words: W[]): W[][] => {
   });
   return out;
 };
+/** the headline over the first shot: readable on frame 0, muted; leaves just before frame `until` */
+export const Title: React.FC<{ lines: string[]; until: number }> = ({ lines, until }) => {
+  const f = useCurrentFrame(); if (f >= until) return null;
+  const out = Math.max(0, (f - until + 6) / 6), s = 1 + 0.05 * Math.sin(Math.min(1, f / 8) * Math.PI);
+  return (
+    <div style={{ position: "absolute", left: 50, right: 50, top: "15.5%", transform: `scale(${s * (1 - 0.15 * out)})`, opacity: 1 - out, textAlign: "center", fontFamily: "Inter", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.08, textTransform: "uppercase", whiteSpace: "nowrap" }}>
+      {lines.map((l, i) => <div key={i} style={{ fontSize: Math.min(150, 960 / (l.length * 0.66)), color: i === lines.length - 1 ? "#ffd23f" : "#fff", WebkitTextStroke: "24px #1c1320", paintOrder: "stroke fill", textShadow: "0 10px 0 #1c1320" }}>{l}</div>)}
+    </div>
+  );
+};
 export const Captions: React.FC<{ lines: { words: W[]; end: number }[]; y?: number }> = ({ lines, y = 0.7 }) => {
   const t = useCurrentFrame() / useVideoConfig().fps, all = useMemo(() => lines.flatMap((l) => chunk(l.words)), [lines]);
   const i = all.findLastIndex((c) => t >= c[0][1] - 0.02);

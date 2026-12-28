@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { untone } from "../lib/shade";
 import { Art, cardMesh, SU } from "../lib/cards";
-import { INK, Pen, shade } from "../lib/toon";
+import { fxNote, INK, Pen, shade } from "../lib/toon";
 
 export const rnd = (i: number, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7 + 7.3) * 43758.5453; return s - Math.floor(s); };
 const std = (c: string, rough = 0.9) => new THREE.MeshStandardMaterial({ color: c, roughness: rough });
@@ -117,6 +117,8 @@ export class Fx {
       flash: (p) => { const s = (r: number, c: string, o: number) => p.poly(Array.from({ length: 18 }, (_, i) => { const q = (i / 18) * 6.283, k = i % 2 ? r * 0.45 : r * (0.8 + 0.2 * rnd(i, 3)); return [150 + k * Math.cos(q), 150 + k * Math.sin(q)] as [number, number]; }), c, o); s(135, "#ffb52e", 8); s(80, "#fff6c8", 0); },
       bang: (p) => { p.poly([[132, 40], [172, 40], [163, 190], [141, 190]], "#e2402c", 9); p.ell(152, 232, 20, 20, "#e2402c", 9); },
       quest: (p) => { p.g.font = "900 260px Inter, Arial"; p.g.textAlign = "center"; p.g.lineWidth = 22; p.g.strokeStyle = INK; p.g.strokeText("?", 150, 240); p.g.fillStyle = "#ffd23f"; p.g.fillText("?", 150, 240); },
+      note: (p) => { p.g.translate(50, 40); fxNote(p, 0, "#ffd23f"); }, note2: (p) => { p.g.translate(50, 40); fxNote(p, 1, "#ff7a59"); },
+      star: (p) => p.poly(Array.from({ length: 8 }, (_, i) => { const q = (i / 8) * 6.283, k = i % 2 ? 36 : 125; return [150 + k * Math.cos(q), 150 + k * Math.sin(q)] as [number, number]; }), "#fff3b0", 7),
       spring: (p) => p.line(Array.from({ length: 60 }, (_, i) => [90 + i * 2 + 34 * Math.cos(i * 0.62), 150 + 40 * Math.sin(i * 0.62)] as [number, number]), "#c9ccd2", 7),
     };
     a.draw(kind, D[kind], kind !== "dust" && kind !== "smoke");

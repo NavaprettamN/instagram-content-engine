@@ -24,7 +24,10 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [ ] User target: 4 shorts a day (posting slots are set; production needs to ramp up)
 - [x] Profile picture (emu in hat) live on the page 2026-12-28
 - [x] Page renamed to @themajoremu (was @contentengine2) on 2026-12-28; name, bio and config updated
-- [ ] In progress: "The City That Could Not Stop Dancing" (`cartoon-shorts/stories/dancing-plague`); needs user approval before queueing
+- [x] "The City That Could Not Stop Dancing" approved by the user and queued for Instagram (2026-12-28)
+- [x] `check_glitch.py` limit tightened: it missed corrupted frames in fast crowd shots (2 found and repaired; Emu War is clean)
+- [x] Notion project page cleared and rewritten for the cartoon shorts (2026-12-28)
+- [ ] YouTube channel "The Major Emu" (@themajoremu): needs user yes to create, then phone verification by the user. Upload through Chrome first; API uploads stay private until Google audits the app
 - [x] Removed unused AI-era files: docs diagrams, carousel templates, sfx, two old scripts
 - [ ] Check the 2027-01-01 `refresh_token.yml` run succeeds (first run with `GH_PAT`)
 - [ ] Update the Instagram profile name/bio text by hand (the API cannot)
