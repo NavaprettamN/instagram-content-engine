@@ -49,6 +49,7 @@ WAITING = ("review", "rejected")
 AUTO_YES = timedelta(hours=12)
 OUT = "cartoon-shorts/out"
 MAX_MB = 48      # Supabase free tier rejects files over 50 MB
+PIECE_MB = 12    # a long video goes up in pieces this big, so a slow connection does not time out
 CAPTION_MAX = 2200
 
 
@@ -260,11 +261,18 @@ def long(story, video):
     youtube.details(title, caption, short=False)
     cover_url, parts = _db.upload_video(os.path.join(story, "cover.jpg"), content_type="image/jpeg"), []
     with tempfile.TemporaryDirectory() as tmp, open(video, "rb") as f:
-        while piece := f.read(MAX_MB * 1024 * 1024):
+        while piece := f.read(PIECE_MB * 1024 * 1024):
             path = os.path.join(tmp, f"{slug}.{len(parts):03d}.mp4")
             with open(path, "wb") as out:
                 out.write(piece)
-            parts.append(_db.upload_video(path))
+            for attempt in range(5):
+                try:
+                    parts.append(_db.upload_video(path))
+                    break
+                except Exception as e:
+                    print(f"piece {len(parts)}: {type(e).__name__}, trying again")
+                    if attempt == 4:
+                        raise
             os.remove(path)
     _db.set_config(LONG_KEY, json.dumps({"slug": slug, "title": title, "caption": caption, "parts": parts, "cover": cover_url,
                                          "bytes": os.path.getsize(video), "status": "queued"}))
