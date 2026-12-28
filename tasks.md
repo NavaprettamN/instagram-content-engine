@@ -20,7 +20,9 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] New Instagram token and Supabase restored (2026-12-28)
 - [x] `GH_PAT` secret added
 - [x] First history short posted 2026-12-28: https://www.instagram.com/reel/Dhet1dxt_cV/
-- [ ] Queue is empty: make the next history short
+- [x] "The Olympic Winner Who Was Given Rat Poison" (1904 marathon) approved by the user and queued for Instagram (2026-12-28)
+- [ ] Make the next history short
+- [ ] Put the marathon short on YouTube after Emu War (user drags the file in)
 - [ ] User target: 4 shorts a day (posting slots are set; production needs to ramp up)
 - [x] Profile picture (emu in hat) live on the page 2026-12-28
 - [x] Page renamed to @themajoremu (was @contentengine2) on 2026-12-28; name, bio and config updated
@@ -28,7 +30,8 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] `check_glitch.py` limit tightened: it missed corrupted frames in fast crowd shots (2 found and repaired; Emu War is clean)
 - [x] Notion project page cleared and rewritten for the cartoon shorts (2026-12-28)
 - [x] YouTube channel "The Major Emu" created 2026-12-28: https://www.youtube.com/@themajoremu (picture, description, Instagram link)
-- [ ] First YouTube Short: Emu War. The browser upload tool takes files up to 10 MB, so the user drags the file into YouTube Studio; title and description need user approval before it goes public
+- [x] First YouTube Short is public: The City That Could Not Stop Dancing (2026-12-28)
+- [ ] Second YouTube Short: Emu War. The browser upload tool takes files up to 10 MB, so the user drags the file into YouTube Studio; title and description need user approval before it goes public
 - [ ] User: verify the phone number in YouTube Studio (Settings > Channel > Feature eligibility)
 - [ ] Automatic YouTube uploads: API uploads stay private until Google audits the app; apply once some videos are up
 - [x] Removed unused AI-era files: docs diagrams, carousel templates, sfx, two old scripts
