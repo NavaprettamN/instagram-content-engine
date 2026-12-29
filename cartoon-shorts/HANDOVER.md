@@ -73,3 +73,15 @@ npx tsc --noEmit -p .
 Without `--write` it can only read. The owner said yes on 2026-12-28 to opencode changing files, inside `cartoon-shorts/` only. With `--write` it
 can also run commands without asking, so: commit first, say in the task which files it may touch and that it must not run git or post
 anything, and read `git diff --stat` for the whole repository afterwards.
+
+## Cost (check it every time)
+
+opencode is not free: it runs on the owner's Azure account. On 2026-12-29 the Gandhi film cost about $7.90 (first build and one round of
+fixes) and its sound $0.60, by opencode's own estimate. Two videos a day like that is about $500 a month, more than the income goal.
+Most of it was thinking (292,000 tokens) and re-reading its own long conversation (10.7 million tokens).
+
+- Limit: $2 a video. See it with `opencode stats --days 1 --cost`; per job in the `session_v2` table of `~/.local/share/opencode/opencode.db`.
+- Use low effort: `ask.sh --model "azure/claude-sonnet-5-5#low"`. Not tested yet: compare quality on the next film.
+- Reuse sets. A story gets a new set only when no finished one fits; new colours, props and camera are enough to look different.
+- Fixes: a new session with the list and the shots concerned, not `--session` on the long one. Small number changes: do them by hand.
+- Do not let it render or look at pictures in a loop. Claude renders and sends one list.
