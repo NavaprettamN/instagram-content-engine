@@ -35,7 +35,10 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] 29 December: zero views checked. YouTube has hardly shown the last two Shorts; many channels report the same this week. Details in `LEARNINGS.md`
 - [ ] Look at the same Shorts again on 31 December (72 hours). Test one upload by hand against the program
 - [x] Three case studies from the user (2026-12-29) turned into rules 12 to 17 in `LEARNINGS.md`; more will come, add each to the table
-- [ ] Instagram on 30 December: "What saved Gandhi from a bomb in 1934?" (`stories/gandhi-crossing`), first of the "Can you solve it?" series. User said yes to the series 2026-12-29 and asked for famous, relatable hooks (rule 18). Being built with opencode. Next: Roosevelt and the teddy bear; the pump later
+- [x] "What Saved Gandhi From a Bomb in 1934?" (47 s, first of "Can you solve it?"): user liked it 2026-12-29. Instagram 30 December 13:00
+- [ ] "The Teddy Bear Man Was Shot. What Saved Him?" (48 s): sent to the phone 2026-12-29, Instagram 30 December 20:30
+- [ ] opencode paused 2026-12-29: about $14.30 in one day on a company account. Restart only if the user confirms it is allowed
+- [ ] Two videos needed for 31 December
 - [ ] 29 December: 13:00 dog wedding on Instagram and bucket on YouTube; 20:30 Great Hedge on Instagram and dog wedding on YouTube. Check both ran without help
 - [ ] User idea 2026-12-28: share video links in Telegram and other groups. Test one short in 3 to 5 groups that fit, compare views and watch time. Steps in the Notion to-do
 - [ ] Try other free boosts (Reddit, Stories, collab posts, Short linked to the long video, end screen, pinned question). No bought views or sub-for-sub. List in the Notion to-do
