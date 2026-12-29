@@ -43,7 +43,7 @@ SLOTS_KEY = "shorts_slots"   # {app: last posting time used}
 LONG_KEY = "long_video"     # the one long video on its way to YouTube
 STATS_KEY = "shorts_stats"   # {slug: [{"at", "instagram", "youtube"}]}, one entry a day
 IST = timezone(timedelta(hours=5, minutes=30))
-SLOTS = ("20:30",)               # one a day (owner's decision, 2026-12-28); add times here to post more
+SLOTS = ("13:00", "20:30")   # two a day (owner's decision, 2026-12-29); the timer is scripts/timer.sql
 LATE = timedelta(hours=3)    # a posting time missed by more than this is skipped
 WAITING = ("review", "rejected")
 AUTO_YES = timedelta(hours=12)

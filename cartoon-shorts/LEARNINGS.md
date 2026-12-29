@@ -146,7 +146,7 @@ Other:
   assumption: 8-minute video, 40% watched) that is about 150,000 long-video views in a year. Shorts-feed watch time does not count.
 - Pay: 1,000 long views earn as much as 11,000 to 34,000 Shorts views (AIR Media-Tech, 274 channels). They sell services to creators.
 - How many: views per Short were 5,872 at 2 to 4 a week and 5,078 at 7 or more a week (Metricool 2026). So more posts
-  give more views in total; quality is the limit. Our plan: one a day, look again after 10 videos.
+  give more views in total; quality is the limit. Our plan was one a day; two a day since 2026-12-29 (owner), compare after two weeks.
 - Two a day? (looked up 2026-12-28; all of these are patterns, not proof of cause)
   Instagram: views per Reel stay the same, 1.02x at 7 to 10 a week and 0.99x at 11 to 20 (Virlo, 498 accounts, Aug to Nov 2026). Weekly follower
   growth 0.44% at 6 to 9 posts and 0.66% at 10 or more (Buffer, 102,000 accounts, 2025, each compared with itself).

@@ -108,7 +108,8 @@ class Shorts(unittest.TestCase):
 
 class PostingTimes(unittest.TestCase):
     def test_slots(self):
-        for now, slot in (("2026-12-28 08:43", None), ("2026-12-28 20:29", None), ("2026-12-28 20:43", "2026-12-28 20:30"),
+        for now, slot in (("2026-12-28 08:43", None), ("2026-12-28 12:59", None), ("2026-12-28 13:01", "2026-12-28 13:00"),
+                          ("2026-12-28 16:01", None), ("2026-12-28 20:29", None), ("2026-12-28 20:43", "2026-12-28 20:30"),
                           ("2026-12-28 23:13", "2026-12-28 20:30"), ("2026-12-28 23:45", None)):
             self.assertEqual(shorts.current_slot(at(now)), slot, now)
 

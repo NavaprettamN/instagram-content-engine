@@ -31,12 +31,12 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] Supabase is the only timer since 2026-12-28 (`scripts/timer.sql`; key `github_timer_key` in Vault, no expiry). It started a run by itself at 22:01 IST. GitHub's `schedule` removed from `shorts.yml` and `refresh_token.yml`
 - [x] "The British Grew a Hedge Across India" (44 s, table map and 3D hedge, `src/great-hedge/`): approved by the user 2026-12-28 ("Amazing video. Good hook and good story"), Instagram 30 December, YouTube 31 December
 - [ ] From 2026-12-29 opencode builds scenes and music (`cartoon-shorts/HANDOVER.md`); it may change files in `cartoon-shorts/` only (user yes, 2026-12-28)
-- [ ] Two a day: user asked 2026-12-28, research in `LEARNINGS.md`. Suggested: start when 6 finished videos wait in the queue (add a time to `SLOTS`). Waiting for the user's decision
+- [x] Two a day since 2026-12-29 (user decision): 13:00 and 20:30 IST. No reserve yet, so a slot without a finished video is skipped. Compare views per video on 12 January
 - [x] 29 December: zero views checked. YouTube has hardly shown the last two Shorts; many channels report the same this week. Details in `LEARNINGS.md`
 - [ ] Look at the same Shorts again on 31 December (72 hours). Test one upload by hand against the program
 - [x] Three case studies from the user (2026-12-29) turned into rules 12 to 17 in `LEARNINGS.md`; more will come, add each to the table
-- [ ] Instagram on 31 December: "What saved Gandhi from a bomb in 1934?" (`stories/gandhi-crossing`), first of the "Can you solve it?" series. User said yes to the series 2026-12-29 and asked for famous, relatable hooks (rule 18). Being built with opencode. Next: Roosevelt and the teddy bear; the pump later
-- [ ] Check on 29 December after 20:31 IST: dog wedding on Instagram and bucket on YouTube, posted without help
+- [ ] Instagram on 30 December: "What saved Gandhi from a bomb in 1934?" (`stories/gandhi-crossing`), first of the "Can you solve it?" series. User said yes to the series 2026-12-29 and asked for famous, relatable hooks (rule 18). Being built with opencode. Next: Roosevelt and the teddy bear; the pump later
+- [ ] 29 December: 13:00 dog wedding on Instagram and bucket on YouTube; 20:30 Great Hedge on Instagram and dog wedding on YouTube. Check both ran without help
 - [ ] User idea 2026-12-28: share video links in Telegram and other groups. Test one short in 3 to 5 groups that fit, compare views and watch time. Steps in the Notion to-do
 - [ ] Try other free boosts (Reddit, Stories, collab posts, Short linked to the long video, end screen, pinned question). No bought views or sub-for-sub. List in the Notion to-do
 - [ ] Compare "stayed to watch" per video on YouTube. Dancing Plague: 59% at 2.5 hours, 302 views. Goal 70%
