@@ -38,7 +38,7 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] "What Saved Gandhi From a Bomb in 1934?" (47 s, first of "Can you solve it?"): user liked it 2026-12-29. Instagram 30 December 13:00
 - [x] "The Teddy Bear Man Was Shot. What Saved Him?" (48 s): approved 2026-12-29 ("okayish, but alright"), Instagram 30 December 20:30
 - [x] opencode stopped 2026-12-29 (user decision, cost). Claude builds the videos until the user names an alternative
-- [ ] "He Sold the Eiffel Tower. He Didn't Own It." (51 s): sent to the phone 2026-12-29, Instagram 31 December 13:00
+- [x] "He Sold the Eiffel Tower. He Didn't Own It." (51 s): approved 2026-12-29 ("amazing story"), Instagram 31 December 13:00
 - [ ] "Someone Took Einstein's Brain. Where Was It Found?" (53 s): made 2026-12-29, checks running, Instagram 31 December 20:30
 - [ ] 29 December: 13:00 dog wedding on Instagram and bucket on YouTube; 20:30 Great Hedge on Instagram and dog wedding on YouTube. Check both ran without help
 - [ ] User idea 2026-12-28: share video links in Telegram and other groups. Test one short in 3 to 5 groups that fit, compare views and watch time. Steps in the Notion to-do
