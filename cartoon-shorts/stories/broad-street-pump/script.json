@@ -1,0 +1,14 @@
+{"title":"Can You Solve the Broad Street Mystery?","voice":"am_michael","speed":1.1,
+"lines":[
+["hook","In ten days, something on this street killed five hundred people. You have three clues to find it."],
+["air","It's London, 1854. The experts blamed bad air. But look closer."],
+["clue1","Clue one. This workhouse had five hundred and thirty-five people. Only five died."],
+["clue2","Clue two. This brewery had more than seventy men. Not one died."],
+["guess","Same street. Same air. So what did they do differently? Take a guess."],
+["clue3","Because clue three breaks most guesses. A woman across the city died too. She hadn't been here in months."],
+["turn","But she loved the taste of this street's water. She had a bottle brought to her every day."],
+["answer","It was the pump. It's been behind me this whole time."],
+["why","The workhouse had its own well. The brewery men drank beer."],
+["snow","Doctor John Snow worked it out by asking who didn't get sick. The next day, the handle came off."],
+["ask","Send this to the friend who guessed the beer."]
+]}

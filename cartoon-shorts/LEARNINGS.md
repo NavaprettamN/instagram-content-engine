@@ -27,6 +27,41 @@ Marks: (app) the company says it, (study) outside data, (ours) our numbers, (tes
     strange, told in English. Compare reach with the others (test).
 11. Change one thing at a time and write in the scoreboard what was tested.
 
+12. **Promise something** (owner, 2026-12-29): the viewer must believe they will gain something by watching to the end: an answer, a
+    trick, a fact about their own life. Write that sentence before the script. If there is none, pick another story.
+13. **One question, answered last.** Ask it in the first line, let the viewer guess in the middle, then give a clue that breaks the
+    easy guess at about 60% of the video. The answer comes in the last fifth.
+14. **Keep the main object on screen.** Name or show it in every scene. The bucket was missing from the middle of its own video.
+15. **Talk to the viewer**: "you" in the first two lines, and a link to their own life, city or habits.
+16. **Bold opening, true words.** Short and strong ("X killed Y"), but every word must survive the sources table.
+17. **One series, not random topics** (test, from 2026-12-29): "Can you solve it?", real mysteries and problems from history where the
+    clues are given first and the answer last. Same opening and structure, a different look each time.
+
+## Case studies
+
+The owner sends reels that caught their eye. For each: what it promises, how it holds people, what we copy. Then change the rules above.
+
+| Reel | Numbers (29 Dec 2026) | What works | What we copy |
+|---|---|---|---|
+| [Rope puzzle](https://www.instagram.com/reels/DhgN9L9Btdk/), daddy.quant, 120 s | 10,958 likes. Page: 29 posts, 17,200 followers, same first words every time | "If you can solve this puzzle..." dares the viewer. Question at 27 s, wrong answer at 34 s, trick at 49 s, a second half of the problem at 80 s, answer at 108 s. Two ropes on black, on screen all the time | Rules 12, 13, 14, 17 |
+| [Planet in a browser](https://www.instagram.com/reels/DheuwqpNnvV/), pedrambuilds, 44 s | 156,000 views, 6,070 likes, 4,557 comments. Page: 58 posts, 66,300 followers | "Your street is in it" at 5 s. A big two-line statement on every shot. Other covers: "Gemini just killed Claude" (1.9 million views). Owner: boring at three quarters, nothing new | Rules 15, 16. Save one new thing for the last quarter. "Comment EARTH" only when we have something real to send |
+| [Last 24 hours](https://www.instagram.com/reels/Dhdh0E0Dmp8/), desantanews, 129 s | 10.7 million views, 605,990 likes. Page: 559 posts, 242,000 followers | The promise is in the title: watch and you know the news. A new country every 4 to 5 s, so people wait for their own. One globe look throughout | Rules 12, 15, and something new every 5 s |
+
+The same page and format can still differ 100 times: daddy.quant's puzzles run from about 4,000 to 421,000 views. Judge a format
+after about 10 videos, not one. These are pages that worked; we do not see the ones that copied them and failed.
+
+## Zero views on YouTube, 2026-12-29
+
+- Dancing Plague: 868 views, 97% from the Shorts feed, 59% stayed. It rose for some hours, then stopped.
+- Emu War (1 view), marathon (5 views, 2 from the Shorts feed): YouTube has hardly shown them, so nobody has judged the videos yet.
+- Checked: public, not for kids, no notice, no age limit, no region block.
+- YouTube had a fault that left new Shorts at 0 views and marked it fixed on 21 December. In the same thread many channels still
+  report 0 to 10 views for Shorts posted 24 to 28 December, some alternating good and dead like ours:
+  https://support.google.com/youtube/thread/482113939 . Likely the same thing, not proven.
+- The other difference: Dancing Plague was uploaded by hand, the other two by our program. Test: upload one by hand and compare.
+- Do not delete and upload again. Look at the same videos after 72 hours.
+- Instagram on 29 December: bucket 130, marathon 238, Dancing Plague 267, Emu War 89. Not zero, but 3 followers and 44 to 48% skip.
+
 ## Long videos
 
 - The owner watched the first one (Emu War, about 7 minutes) and found it nice but boring, and missed an intro and an outro (ours, 2026-12-28).
@@ -62,6 +97,13 @@ twist at the end (three years of searching for a bump). Use it as the pattern, w
 its numbers against the others before calling it proof.
 
 ## Story ideas (check facts first)
+
+For "Can you solve it?":
+- **Broad Street pump** (London, 1854): script and sources in `stories/broad-street-pump/`.
+- Ideas, nothing checked yet: which part of a returning bomber to armour (Wald, 1943; the hole counts and the famous plane picture
+  are not real data); how Eratosthenes measured the Earth with a stick; how the longitude problem was solved with a clock; an Indian one.
+
+Other:
 
 - **The Nawab who threw a royal wedding for his dog** (Junagadh, India). Invited the Viceroy, who refused. Fled in 1947 with his
   dogs. He also protected the last Asiatic lions. Numbers of dogs and the cost differ between sources, so do not state one as

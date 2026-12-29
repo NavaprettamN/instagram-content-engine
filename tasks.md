@@ -32,8 +32,10 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] "The British Grew a Hedge Across India" (44 s, table map and 3D hedge, `src/great-hedge/`): approved by the user 2026-12-28 ("Amazing video. Good hook and good story"), Instagram 30 December, YouTube 31 December
 - [ ] From 2026-12-29 opencode builds scenes and music (`cartoon-shorts/HANDOVER.md`); it may change files in `cartoon-shorts/` only (user yes, 2026-12-28)
 - [ ] Two a day: user asked 2026-12-28, research in `LEARNINGS.md`. Suggested: start when 6 finished videos wait in the queue (add a time to `SLOTS`). Waiting for the user's decision
-- [ ] 29 December: check whether the Emu War and marathon Shorts and the long film got views on YouTube (0 or 1 on the first evening)
-- [ ] Next video needed for Instagram on 31 December
+- [x] 29 December: zero views checked. YouTube has hardly shown the last two Shorts; many channels report the same this week. Details in `LEARNINGS.md`
+- [ ] Look at the same Shorts again on 31 December (72 hours). Test one upload by hand against the program
+- [x] Three case studies from the user (2026-12-29) turned into rules 12 to 17 in `LEARNINGS.md`; more will come, add each to the table
+- [ ] Instagram on 31 December: "Can you solve the Broad Street mystery?", first of a "Can you solve it?" series. Script and sources written; waiting for the user's yes on the series, then a third source, then build with opencode
 - [ ] Check on 29 December after 20:31 IST: dog wedding on Instagram and bucket on YouTube, posted without help
 - [ ] User idea 2026-12-28: share video links in Telegram and other groups. Test one short in 3 to 5 groups that fit, compare views and watch time. Steps in the Notion to-do
 - [ ] Try other free boosts (Reddit, Stories, collab posts, Short linked to the long video, end screen, pinned question). No bought views or sub-for-sub. List in the Notion to-do

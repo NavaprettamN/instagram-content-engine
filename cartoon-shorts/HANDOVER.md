@@ -49,6 +49,9 @@ Never put keys or personal data in a task.
 - Narrator is dry and calm; the pictures are the joke. The emu (the Major) is in every film and gets the closing joke.
 - The last shot is always "Send this to the friend who...", acted out. Something new on screen every 2 to 3 seconds.
 
+- From 2026-12-29 (rules 12 to 17 in `LEARNINGS.md`): the main object is on screen in every scene, the question stays open until the last
+  fifth, and the last quarter shows something new.
+
 ## Framing (most mistakes are here)
 
 - 1080 x 1920. With fov 43 at 8 m only about 3.6 m is visible across: keep people within x = -1.2 to 1.2.
