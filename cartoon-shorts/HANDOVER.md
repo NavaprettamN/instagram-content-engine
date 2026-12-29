@@ -76,7 +76,7 @@ anything, and read `git diff --stat` for the whole repository afterwards.
 
 ## Cost (check it every time)
 
-**Paused since 2026-12-29** until the owner confirms this account may be used for the page. Until then Claude builds the films.
+**Stopped on 2026-12-29 by the owner.** Claude builds the films until the owner names an alternative.
 
 opencode is not free: it runs on the owner's Azure account. On 2026-12-29 the Gandhi film cost about $7.90 (first build and one round of
 fixes) and its sound $0.60, by opencode's own estimate. Two videos a day like that is about $500 a month, more than the income goal.

@@ -36,8 +36,8 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [ ] Look at the same Shorts again on 31 December (72 hours). Test one upload by hand against the program
 - [x] Three case studies from the user (2026-12-29) turned into rules 12 to 17 in `LEARNINGS.md`; more will come, add each to the table
 - [x] "What Saved Gandhi From a Bomb in 1934?" (47 s, first of "Can you solve it?"): user liked it 2026-12-29. Instagram 30 December 13:00
-- [ ] "The Teddy Bear Man Was Shot. What Saved Him?" (48 s): sent to the phone 2026-12-29, Instagram 30 December 20:30
-- [ ] opencode paused 2026-12-29: about $14.30 in one day on a company account. Restart only if the user confirms it is allowed
+- [x] "The Teddy Bear Man Was Shot. What Saved Him?" (48 s): approved 2026-12-29 ("okayish, but alright"), Instagram 30 December 20:30
+- [x] opencode stopped 2026-12-29 (user decision, cost). Claude builds the videos until the user names an alternative
 - [ ] Two videos needed for 31 December
 - [ ] 29 December: 13:00 dog wedding on Instagram and bucket on YouTube; 20:30 Great Hedge on Instagram and dog wedding on YouTube. Check both ran without help
 - [ ] User idea 2026-12-28: share video links in Telegram and other groups. Test one short in 3 to 5 groups that fit, compare views and watch time. Steps in the Notion to-do
