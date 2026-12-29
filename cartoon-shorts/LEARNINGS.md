@@ -36,6 +36,9 @@ Marks: (app) the company says it, (study) outside data, (ours) our numbers, (tes
 16. **Bold opening, true words.** Short and strong ("X killed Y"), but every word must survive the sources table.
 17. **One series, not random topics** (test, from 2026-12-29): "Can you solve it?", real mysteries and problems from history where the
     clues are given first and the answer last. Same opening and structure, a different look each time.
+18. **Start from something everyone already knows** (owner, 2026-12-29): a famous person, thing or habit in the first line. "Five hundred
+    people on a street" is strange but nobody cares yet; "a bomb meant for Gandhi" works at once. Test: would a stranger know the
+    name? No living politicians (reports and false-claim risk): use people from history.
 
 ## Case studies
 
@@ -99,7 +102,10 @@ its numbers against the others before calling it proof.
 ## Story ideas (check facts first)
 
 For "Can you solve it?":
-- **Broad Street pump** (London, 1854): script and sources in `stories/broad-street-pump/`.
+- **Gandhi and the closed railway crossing** (Pune, 1934): first of the series, `stories/gandhi-crossing/`.
+- **Next: Roosevelt, shot in 1912, gave his speech anyway.** Hook: the teddy bear is named after him (National Park Service). Saved by
+  a folded 50-page speech and a steel glasses case (Smithsonian, Library of Congress blog). He spoke 50 to 90 minutes, sources differ.
+- **Broad Street pump** (London, 1854): script and sources in `stories/broad-street-pump/`. Later, and it needs a hook people know.
 - Ideas, nothing checked yet: which part of a returning bomber to armour (Wald, 1943; the hole counts and the famous plane picture
   are not real data); how Eratosthenes measured the Earth with a stick; how the longitude problem was solved with a clock; an Indian one.
 
