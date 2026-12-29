@@ -18,14 +18,14 @@ const std = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness:
 const slab = (w: number, h: number, d: number, c: string, x: number, y: number, z: number) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), std(c)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
 
 /** a standing paper flat in the set (not turned to the camera); its bottom edge is at y */
-const flat = (w: number, h: number, k: number, draw: (p: Pen) => void, x: number, y: number, z: number) => {
+export const flat = (w: number, h: number, k: number, draw: (p: Pen) => void, x: number, y: number, z: number) => {
   const a = new Art(w, h, k); a.draw("x", draw);
   const m = cardMesh(new THREE.PlaneGeometry(w * SU, h * SU), a.mat); m.position.set(x, y + (h * SU) / 2, z); return m;
 };
 
 // ---------------------------------------------------------------- scenery drawings (design units, origin top left)
 const LIT = ["#ffd35e", "#ffe29a", "#ffc24a"], DARKW = ["#1f3f4c", "#264a58"];
-const skyline = (w: number, h: number, seed: number, pal: string[], lit: number, lo: number, hi: number, ol = 8) => (p: Pen) => {
+export const skyline = (w: number, h: number, seed: number, pal: string[], lit: number, lo: number, hi: number, ol = 8) => (p: Pen) => {
   p.ol = ol; let x = -20, i = 0;
   while (x < w) {
     const r = (k: number) => rnd(seed * 50 + i, k), bw = 260 + 320 * r(1), bh = lo + (hi - lo) * r(2), col = pal[Math.floor(r(3) * pal.length)], top = h - bh, roof = Math.floor(r(4) * 4);
@@ -46,7 +46,7 @@ const shops = (w: number, h: number) => (p: Pen) => {
   skyline(w, h, 9, ["#d3a574", "#c68a56", "#9a6a52", "#b58a72"], 0.85, 380, 760, 8)(p);
   for (const x of [380, 1750, 3100, 4500]) { p.line([[x, h + 10], [x, h - 540]], "#2a2430", 14); p.ell(x, h - 590, 44, 54, "#fff2b0", 8); p.poly([[x - 38, h - 640], [x + 38, h - 640], [x, h - 690]], "#2a2430", 6); }
 };
-const hall = (w: number, h: number) => (p: Pen) => {
+export const hall = (w: number, h: number) => (p: Pen) => {
   p.poly([[0, 0], [w, 0], [w, h], [0, h]], "#0f5560", 0);
   p.poly([[0, h * 0.62], [w, h * 0.62], [w, h], [0, h]], "#6b4630", 0); p.stroke([[0, h * 0.62], [w, h * 0.62]], 22, "#e9d3a0");
   for (let i = 0; i < 5; i++) {
@@ -207,7 +207,7 @@ export const tag = (lines: string[], bg = "#f3dfae", col = INK) => (p: Pen) => {
   p.poly([[40, 20], [660, 20], [660, 56], [40, 56]], "#8a6244", 9); for (const x of [40, 660]) p.ell(x, 38, 14, 20, "#e8c45a", 6);
   p.stroke([[170, 56], [170, 156]], 9, "#c9a45a"); p.stroke([[530, 56], [530, 156]], 9, "#c9a45a");
   p.poly([[30, 150], [670, 150], [670, 150 + h], [30, 150 + h]], bg, 14);
-  lines.forEach((l, i) => text(p, l, 350, 150 + 120 * i + 95, Math.min(130, 590 / (l.length * 0.68)), col));
+  lines.forEach((l, i) => text(p, l, 350, 150 + 120 * i + 95, Math.min(n > 1 ? 112 : 130, 590 / (l.length * 0.68)), col));
 };
 export const tagProp = (g: THREE.Object3D, lines: string[], bg?: string, col?: string) => new Prop(g, 700, tagH(lines.length), tag(lines, bg, col), 1.2);
 /** y of the centre of a tag card whose sign face has its bottom at yb (world metres), scale s */

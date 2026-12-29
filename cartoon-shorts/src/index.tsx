@@ -8,6 +8,8 @@ import { DogWedding, KEYS as DOG_KEYS } from "./dog-wedding/Film";
 import { GreatHedge, KEYS as HEDGE_KEYS } from "./great-hedge/Film";
 import { GandhiCrossing, KEYS as GANDHI_KEYS } from "./gandhi-crossing/Film";
 import { TeddyBullet, KEYS as TEDDY_KEYS } from "./teddy-bullet/Film";
+import { EiffelSale, KEYS as EIFFEL_KEYS } from "./eiffel-sale/Film";
+import { EinsteinBrain, KEYS as EINSTEIN_KEYS } from "./einstein-brain/Film";
 import { EmuWarLong } from "./emu-war-long/Film";
 import { Intro, Outro } from "./brand/Film";
 import { Cover } from "./emu-war-long/Cover";
@@ -25,6 +27,8 @@ registerRoot(() => (
     <Composition id="GreatHedge" component={GreatHedge.Film} durationInFrames={GreatHedge.frames} {...size} defaultProps={{ cuts: GreatHedge.cuts, keys: HEDGE_KEYS } as never} />
     <Composition id="GandhiCrossing" component={GandhiCrossing.Film} durationInFrames={GandhiCrossing.frames} {...size} defaultProps={{ cuts: GandhiCrossing.cuts, keys: GANDHI_KEYS } as never} />
     <Composition id="TeddyBullet" component={TeddyBullet.Film} durationInFrames={TeddyBullet.frames} {...size} defaultProps={{ cuts: TeddyBullet.cuts, keys: TEDDY_KEYS } as never} />
+    <Composition id="EiffelSale" component={EiffelSale.Film} durationInFrames={EiffelSale.frames} {...size} defaultProps={{ cuts: EiffelSale.cuts, keys: EIFFEL_KEYS } as never} />
+    <Composition id="EinsteinBrain" component={EinsteinBrain.Film} durationInFrames={EinsteinBrain.frames} {...size} defaultProps={{ cuts: EinsteinBrain.cuts, keys: EINSTEIN_KEYS } as never} />
     <Composition id="EmuWarLongCover" component={Cover.Film} durationInFrames={Cover.frames} fps={FPS} width={1920} height={1080} />
     <Composition id="Intro" component={Intro.Film} durationInFrames={Intro.frames} fps={FPS} width={1920} height={1080} />
     <Composition id="Outro" component={Outro.Film} durationInFrames={Outro.frames} fps={FPS} width={1920} height={1080} />
