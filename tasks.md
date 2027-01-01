@@ -40,9 +40,13 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] opencode stopped 2026-12-29 (user decision, cost). Claude builds the videos until the user names an alternative
 - [x] "He Sold the Eiffel Tower. He Didn't Own It." (51 s): approved 2026-12-29 ("amazing story"), Instagram 31 December 13:00
 - [x] "Someone Took Einstein's Brain. Where Was It Found?" (53 s): approved 2026-12-29 ("very good"), Instagram 31 December 20:30
-- [ ] Videos needed from 1 January on (two a day)
 - [x] Research of 1 January 2027: YouTube zero views, niche, five reels (LEARNINGS.md)
-- [ ] Owner decides on the plan: YouTube upload by hand as a test, new "you are in it" history format
+- [x] Owner said yes to the plan (1 January 2027): keep history, new "you are in it" style, one a day at 20:30, YouTube by hand as a test
+- [x] Posting changed to one a day, program uploads to YouTube paused (`YOUTUBE_BY_HAND`)
+- [x] New rule: every link or lesson ends in a new numbered board. Version 2: `flows/growth-v2.excalidraw`
+- [ ] "How Do You Hide the Taj Mahal From Bombers?" (55 s, first real 3D, `src/taj-hidden/`): Instagram 1 January 20:30, then the owner uploads it to YouTube by hand. Compare on 3 January
+- [ ] Block-style word joke for Instagram (side test)
+- [ ] Five more videos in the new style, one a day; decide about the niche after six (5,000 Instagram views)
 - [ ] 29 December: 13:00 dog wedding on Instagram and bucket on YouTube; 20:30 Great Hedge on Instagram and dog wedding on YouTube. Check both ran without help
 - [ ] User idea 2026-12-28: share video links in Telegram and other groups. Test one short in 3 to 5 groups that fit, compare views and watch time. Steps in the Notion to-do
 - [ ] Try other free boosts (Reddit, Stories, collab posts, Short linked to the long video, end screen, pinned question). No bought views or sub-for-sub. List in the Notion to-do

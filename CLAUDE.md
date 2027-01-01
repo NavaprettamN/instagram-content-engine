@@ -106,6 +106,11 @@ IMGBB_API_KEY           # Legacy image hosting (unused since carousel pipeline r
 META_APP_ID / META_APP_SECRET  # Legacy; not used by current publish/refresh flow
 ```
 
+### When the user sends a link, or we learn something new — IMPORTANT
+
+Watch it, research the top videos and channels doing the same, make a plan, change the strategy (`cartoon-shorts/LEARNINGS.md`), and
+draw a new flow board with everything current: `flows/growth-v<N>.excalidraw`, next number, old versions untouched.
+
 ### Tasks — MANDATORY end-of-work step
 
 The overarching goal of this project is **to make money** from the Instagram account (grow reach/followers → monetize). Every change should serve that.

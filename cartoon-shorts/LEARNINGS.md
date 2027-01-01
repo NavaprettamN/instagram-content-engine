@@ -40,6 +40,22 @@ Marks: (app) the company says it, (study) outside data, (ours) our numbers, (tes
     people on a street" is strange but nobody cares yet; "a bomb meant for Gandhi" works at once. Test: would a stranger know the
     name? No living politicians (reports and false-claim risk): use people from history.
 
+New style since 2027-01-01 (owner kept the niche and said to apply these; judge after six videos, the bar is 5,000 Instagram views):
+
+19. **The viewer has the job.** "You have to hide the Taj Mahal", not "In 1971 they hid it". Keep "you" to the end.
+20. **Problem, failed try, trick.** One clear problem, a first try that does not work, then the clever way.
+21. **Promise the end result, then make them wait** (Tanmay Bhat's "MrBeast rule"). The viewer knows in the first line what they
+    will see at the end. Show progress on screen: a meter, a count, days passing. A goal that fills up keeps people going (stamp-card
+    experiments, Kivetz 2006, Nunes and Dreze 2006; not tested on videos). No good study on open loops in Shorts was found.
+22. **Real 3D and close to the object.** Solid shapes and light, not paper cards. The object large in every shot.
+23. **A number in the hook**, when it is true.
+
+## When the owner sends a link, or we learn something new (owner, 2027-01-01, important)
+
+1. Save the link (memory `shared-links.md`, Notion "Case studies"). 2. Watch all of it. 3. Study the top videos and channels doing the
+same. 4. Make a plan. 5. Change the rules here, `tasks.md` and the Notion to-dos. 6. Draw a **new numbered flow board** with everything
+current, `flows/growth-v<N>.excalidraw`. Never change an old version; the highest number is the latest.
+
 ## Case studies
 
 The owner sends reels that caught their eye. For each: what it promises, how it holds people, what we copy. Then change the rules above.
@@ -54,11 +70,12 @@ The owner sends reels that caught their eye. For each: what it promises, how it 
 | [Tamil is easy, right?](https://www.instagram.com/reels/Dhj1s71pEqa/), dark_sky5355, 34 s | 522,707 likes in 2 days | Block characters, huge words landing on each beat, words that sound alike, a tongue twister you want to try and send | Word-by-word type in the scene, a challenge to the viewer. We can build the look; a good free Tamil voice is not tested |
 | [Dopamine loop](https://www.instagram.com/reels/Dgh0T2_KxNa/), many.talks.biz, 115 s | 16,437 likes, 6,089 comments (from "comment LOOP") | Stakes, big question, head fake, next question at once | One loop every 12 to 15 s. The science is real but from two monkeys and says nothing about videos |
 | [Killer hooks](https://www.instagram.com/reels/DhkhvaHNLPT/), yuvrajcode, 34 s | 1,618 likes | Start with a question, put a number in it, more sound effects and bigger titles | A number in the hook when it is true |
+| ["MrBeast rule"](https://www.instagram.com/reels/DghwPZNqRM7/), Tanmay Bhat clip, 36 s | 3 likes (1 Jan 2027) | Every strong format makes you wait for the end: when is the pizza ready, what does the $10 million car look like, who tops the tier list. Owner: the Tamil video does the same, you wait for the rap | Rule 21 |
 
 The same page and format can still differ 100 times: daddy.quant's puzzles run from about 4,000 to 421,000 views. Judge a format
 after about 10 videos, not one. These are pages that worked; we do not see the ones that copied them and failed.
 
-## Research, 2027-01-01 (plan proposed to the owner, not decided yet)
+## Research, 2027-01-01 (owner said yes to the plan the same day: keep the niche, new style, one a day, YouTube by hand as a test, one block-style word joke on Instagram)
 
 - **YouTube is not showing our Shorts.** Dog wedding: 8 views, 75% from search. Great Hedge: 6 views, 0% Shorts feed. Dancing Plague:
   926, 97.6% Shorts feed. Advanced features are enabled (Studio, checked). So this is distribution, not a verdict on the videos.
