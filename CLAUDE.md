@@ -25,8 +25,9 @@ python -m scripts.refresh_token
 
 Instagram account of **history cartoon shorts** (user decision 2026-12-28). Videos are
 made on the Mac in `cartoon-shorts/` (see its README), approved by the user, queued with
-`python -m scripts.shorts add`, and `shorts.yml`, started by Supabase (`scripts/timer.sql`), posts two a day (13:00 and 20:30 IST) to Instagram and,
-once connected, YouTube (`agents/youtube.py`). Every claim
+`python -m scripts.shorts add`, and `shorts.yml`, started by Supabase (`scripts/timer.sql`), posts one a day (20:30 IST) to Instagram.
+YouTube is uploaded by hand from the phone as a test since 2027-01-01 (`YOUTUBE_BY_HAND` in `scripts/shorts.py`; the
+automatic way is `agents/youtube.py`); after a hand upload run `python -m scripts.shorts youtube-done <slug> <video id>`. Every claim
 in a script needs a row in the story's `sources.md`. History first; other topics later.
 
 The Reddit meme pipeline below still works but is unscheduled (`meme.yml` is manual only).

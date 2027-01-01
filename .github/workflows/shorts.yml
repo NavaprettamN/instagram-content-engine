@@ -1,6 +1,6 @@
 name: Cartoon Shorts — auto-publish
 
-# Publishes the next approved cartoon short at each posting time (13:00 and 20:30 IST; SLOTS in
+# Publishes the next approved cartoon short at each posting time (20:30 IST; SLOTS in
 # scripts/shorts.py). Supabase starts it (scripts/timer.sql), because GitHub's own timer stopped starting jobs. It asks
 # again every half hour for about two hours; with if_due a second run posts nothing. An empty queue posts nothing.
 on:

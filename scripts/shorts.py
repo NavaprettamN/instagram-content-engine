@@ -12,6 +12,9 @@
     python -m scripts.shorts tidy                                            # shorts.yml: free online storage
     python -m scripts.shorts clean                                           # on the Mac: delete videos that are live on both
 
+While YOUTUBE_BY_HAND is on, `youtube` uploads nothing. After the owner's upload run `youtube-done <slug> <video id>`,
+which also lets `tidy` free the online copy.
+
 `post` and `youtube` take --if-due: publish only when a posting time has passed that has not been used yet. Supabase
 starts shorts.yml at 20:31 IST and every half hour until 23:01 (scripts/timer.sql), so a later run can catch up.
 
@@ -43,7 +46,8 @@ SLOTS_KEY = "shorts_slots"   # {app: last posting time used}
 LONG_KEY = "long_video"     # the one long video on its way to YouTube
 STATS_KEY = "shorts_stats"   # {slug: [{"at", "instagram", "youtube"}]}, one entry a day
 IST = timezone(timedelta(hours=5, minutes=30))
-SLOTS = ("13:00", "20:30")   # two a day (owner's decision, 2026-12-29); the timer is scripts/timer.sql
+SLOTS = ("20:30",)           # one a day while the new format is tested (owner's decision, 2027-01-01); the timer is scripts/timer.sql
+YOUTUBE_BY_HAND = True       # the owner uploads to YouTube from the phone, as a test (2027-01-01); False = by program again
 LATE = timedelta(hours=3)    # a posting time missed by more than this is skipped
 WAITING = ("review", "rejected")
 AUTO_YES = timedelta(hours=12)
@@ -206,11 +210,15 @@ def post(publisher, dry_run=False):
     save(queue)
     use_slot("instagram")
     print(f"Published: {result['id']}")
-    notify.send("New short posted", item["title"])
+    by_hand = f"\nNow put it on YouTube from your phone: {item['url']}" if YOUTUBE_BY_HAND and not item.get("youtube") else ""
+    notify.send("New short posted", item["title"] + by_hand)
     return item
 
 
 def post_youtube(dry_run=False):
+    if YOUTUBE_BY_HAND:
+        print("YouTube is done by hand for now (YOUTUBE_BY_HAND), skipping.")
+        return None
     if not youtube.configured():
         print("YouTube is not connected yet (scripts/youtube_login.py), skipping.")
         return None

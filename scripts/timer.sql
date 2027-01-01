@@ -21,7 +21,7 @@ revoke all on function timer.start_job(text, jsonb) from public;
 
 -- 20:31 IST, then every half hour until 23:01 in case a run fails; if_due means a second run posts nothing
 select cron.schedule('daily-short', '1,31 15-17 * * *', $$select timer.start_job('shorts.yml', '{"dry_run": "false", "if_due": "true"}')$$);
--- the same for 13:00 IST: 13:01 to 15:01 (the 12:31 run finds nothing due)
+-- the same for 13:00 IST: 13:01 to 15:01. Since 2027-01-01 SLOTS has no 13:00, so these runs post nothing
 select cron.schedule('midday-short', '1,31 7-9 * * *', $$select timer.start_job('shorts.yml', '{"dry_run": "false", "if_due": "true"}')$$);
 -- the Instagram sign-in ends after about 60 days; renewed twice a month
 select cron.schedule('renew-instagram', '0 4 1,15 * *', $$select timer.start_job('refresh_token.yml')$$);
