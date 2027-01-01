@@ -50,6 +50,11 @@ New style since 2027-01-01 (owner kept the niche and said to apply these; judge 
 22. **Real 3D and close to the object.** Solid shapes and light, not paper cards. The object large in every shot.
 23. **A number in the hook**, when it is true.
 
+Owner on the Taj Mahal video (2027-01-01): "okish, not up to the mark", fine for one day. They did not say why. My own reading, not
+proven: the cloth, the one thing people wait for, only starts moving at 29 s; the same front view of the Taj is behind most shots; the
+characters mostly stand still; the night shots are dark blue on blue. Next video: the main action starts within 5 s, a new place or
+angle every shot, characters always doing something, bright pictures. Show the owner the first 10 seconds before building the rest.
+
 ## When the owner sends a link, or we learn something new (owner, 2027-01-01, important)
 
 1. Save the link (memory `shared-links.md`, Notion "Case studies"). 2. Watch all of it. 3. Study the top videos and channels doing the

@@ -44,7 +44,7 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] Owner said yes to the plan (1 January 2027): keep history, new "you are in it" style, one a day at 20:30, YouTube by hand as a test
 - [x] Posting changed to one a day, program uploads to YouTube paused (`YOUTUBE_BY_HAND`)
 - [x] New rule: every link or lesson ends in a new numbered board. Version 2: `flows/growth-v2.excalidraw`
-- [ ] "How Do You Hide the Taj Mahal From Bombers?" (55 s, first real 3D, `src/taj-hidden/`): Instagram 1 January 20:30, then the owner uploads it to YouTube by hand. Compare on 3 January
+- [ ] "How Do You Hide the Taj Mahal From Bombers?" (55 s, first real 3D, `src/taj-hidden/`): Instagram 1 January 20:30, then the owner uploads it to YouTube by hand. Approved by the owner 1 January ("okish, not up to the mark"). Compare on 3 January
 - [ ] Block-style word joke for Instagram (side test)
 - [ ] Five more videos in the new style, one a day; decide about the niche after six (5,000 Instagram views)
 - [ ] 29 December: 13:00 dog wedding on Instagram and bucket on YouTube; 20:30 Great Hedge on Instagram and dog wedding on YouTube. Check both ran without help
