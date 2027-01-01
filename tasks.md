@@ -41,6 +41,8 @@ separate from the meme pipeline, which is unchanged but was already disabled by 
 - [x] "He Sold the Eiffel Tower. He Didn't Own It." (51 s): approved 2026-12-29 ("amazing story"), Instagram 31 December 13:00
 - [x] "Someone Took Einstein's Brain. Where Was It Found?" (53 s): approved 2026-12-29 ("very good"), Instagram 31 December 20:30
 - [ ] Videos needed from 1 January on (two a day)
+- [x] Research of 1 January 2027: YouTube zero views, niche, five reels (LEARNINGS.md)
+- [ ] Owner decides on the plan: YouTube upload by hand as a test, new "you are in it" history format
 - [ ] 29 December: 13:00 dog wedding on Instagram and bucket on YouTube; 20:30 Great Hedge on Instagram and dog wedding on YouTube. Check both ran without help
 - [ ] User idea 2026-12-28: share video links in Telegram and other groups. Test one short in 3 to 5 groups that fit, compare views and watch time. Steps in the Notion to-do
 - [ ] Try other free boosts (Reddit, Stories, collab posts, Short linked to the long video, end screen, pinned question). No bought views or sub-for-sub. List in the Notion to-do

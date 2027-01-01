@@ -49,9 +49,35 @@ The owner sends reels that caught their eye. For each: what it promises, how it 
 | [Rope puzzle](https://www.instagram.com/reels/DhgN9L9Btdk/), daddy.quant, 120 s | 10,958 likes. Page: 29 posts, 17,200 followers, same first words every time | "If you can solve this puzzle..." dares the viewer. Question at 27 s, wrong answer at 34 s, trick at 49 s, a second half of the problem at 80 s, answer at 108 s. Two ropes on black, on screen all the time | Rules 12, 13, 14, 17 |
 | [Planet in a browser](https://www.instagram.com/reels/DheuwqpNnvV/), pedrambuilds, 44 s | 156,000 views, 6,070 likes, 4,557 comments. Page: 58 posts, 66,300 followers | "Your street is in it" at 5 s. A big two-line statement on every shot. Other covers: "Gemini just killed Claude" (1.9 million views). Owner: boring at three quarters, nothing new | Rules 15, 16. Save one new thing for the last quarter. "Comment EARTH" only when we have something real to send |
 | [Last 24 hours](https://www.instagram.com/reels/Dhdh0E0Dmp8/), desantanews, 129 s | 10.7 million views, 605,990 likes. Page: 559 posts, 242,000 followers | The promise is in the title: watch and you know the news. A new country every 4 to 5 s, so people wait for their own. One globe look throughout | Rules 12, 15, and something new every 5 s |
+| [Hair page idea](https://www.instagram.com/reels/DewguD7pH9n/), Tanmay Bhat, 53 s | 47,387 likes | One narrow subject; list the top 10 videos of the big channels and make those topics; end with the payoff; ask why someone would share it | Pick topics from what already won, never the clips themselves (reused content cannot earn on YouTube) |
+| [Shorts algorithm](https://www.instagram.com/reels/Dho1n3eB-xb/), waheedridwan778, 180 s | 482 likes | Claims: trust score, zero-view jail, 30,000 test viewers, third level verification | Verification done. The rest is not official |
+| [Tamil is easy, right?](https://www.instagram.com/reels/Dhj1s71pEqa/), dark_sky5355, 34 s | 522,707 likes in 2 days | Block characters, huge words landing on each beat, words that sound alike, a tongue twister you want to try and send | Word-by-word type in the scene, a challenge to the viewer. We can build the look; a good free Tamil voice is not tested |
+| [Dopamine loop](https://www.instagram.com/reels/Dgh0T2_KxNa/), many.talks.biz, 115 s | 16,437 likes, 6,089 comments (from "comment LOOP") | Stakes, big question, head fake, next question at once | One loop every 12 to 15 s. The science is real but from two monkeys and says nothing about videos |
+| [Killer hooks](https://www.instagram.com/reels/DhkhvaHNLPT/), yuvrajcode, 34 s | 1,618 likes | Start with a question, put a number in it, more sound effects and bigger titles | A number in the hook when it is true |
 
 The same page and format can still differ 100 times: daddy.quant's puzzles run from about 4,000 to 421,000 views. Judge a format
 after about 10 videos, not one. These are pages that worked; we do not see the ones that copied them and failed.
+
+## Research, 2027-01-01 (plan proposed to the owner, not decided yet)
+
+- **YouTube is not showing our Shorts.** Dog wedding: 8 views, 75% from search. Great Hedge: 6 views, 0% Shorts feed. Dancing Plague:
+  926, 97.6% Shorts feed. Advanced features are enabled (Studio, checked). So this is distribution, not a verdict on the videos.
+- Other new channels report the same after YouTube's "fixed" notice of 21 December, up to 31 December:
+  https://support.google.com/youtube/thread/480325691 . @HistoricalShortsArchive: 1,301 and 1,237 views, then 7, 11, 11.
+  Not every new channel: ZOWZERS (33 subscribers) gets 1,300 to 6,300 each and one 45,000.
+- Cause unknown. Nine of our ten were sent by the program, the one that worked was sent by hand. No source says program uploads are
+  held back. Test by hand before believing either.
+- "30,000 people test every new channel" is not official. YouTube only says a small first audience decides. But many Zerryblox
+  Shorts do stop at 25,000 to 35,000.
+- **The niche works, our form of it does not yet.** Anectory (3D true history, 76 Shorts since about 30 October, 51,800 subscribers): newest
+  12 have a median of about 86,000 and a best of 1.6 million. Its food and how-it-works videos mostly did less.
+  Quirked (35 Shorts, 8,310 subscribers): canary in the mine, 2.5 million. These were found by search, so failures are under-counted.
+- What the winners share: a problem and a clever trick, not "a strange thing happened"; **"you" are the person in the story**; one line
+  per step, about 2 s each; the object very large on screen; real depth and light, not flat paper; the payoff is a short joke.
+- "In this world / in this town" rule stories: Blocko (353,000 subscribers) 38,000 to 4.2 million. A small copy of the format, The Town Says
+  (3,610 subscribers, 86 Shorts), mostly 1,100 to 5,700. Crowded for newcomers.
+- Instagram: Great Hedge 1,280 and dog wedding 1,463 views; the other eight 8 to 272. The two "Can you solve it?" style openings (Gandhi 272,
+  teddy 9) did not beat them. Too few views to prove anything.
 
 ## Zero views on YouTube, 2026-12-29
 
